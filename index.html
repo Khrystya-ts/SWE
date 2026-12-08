@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Навчальний тренажер</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e1226;--card:#151a35;--card2:#1d2347;--text:#eceefb;--muted:#98a0c9;--accent:#a78bfa;--accent-text:#140d2e;--line:#2a3160;--ok:#4ade80;--bad:#fb923c;--side:#0a0d1f}
+*{box-sizing:border-box}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{min-width:42px;height:42px;border-radius:8px;border:2px solid #a78bfa;color:#a78bfa;display:grid;place-items:center;font:700 .95rem ui-monospace,Menlo,monospace}
+.brand h1{margin:0;font-size:1.02rem;line-height:1.25}.brand p{margin:2px 0 0;color:#98a0c9;font-size:.8rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;margin:18px 0}
+h2{margin:0 0 6px;font-size:1.15rem}
+.muted{color:var(--muted)}
+button.btn,select{font:inherit;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-text);border-color:transparent;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-bottom:10px}
+.tag{border-left:3px solid var(--accent);padding:1px 10px;font-weight:600;color:var(--text)}
+.q h3{margin:0 0 12px;font-size:1.05rem}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;margin:8px 0;padding:11px 14px;background:var(--card);color:var(--text);border:1.5px solid var(--line);border-radius:8px;font:inherit;cursor:pointer}
+.opt b{min-width:28px;height:28px;border-radius:6px;background:var(--card2);display:grid;place-items:center;font:700 .8rem ui-monospace,Menlo,monospace}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.opt.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.opt:disabled{cursor:default}
+.hint{margin-top:8px;color:var(--muted);font-size:.92rem}
+.bar{height:10px;background:var(--card2);border-radius:3px;overflow:hidden;margin:8px 0 18px}
+.bar i{display:block;height:100%;background:var(--accent)}
+table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:8px 16px;text-align:center}
+.timer{font:700 1.25rem ui-monospace,Menlo,monospace;color:var(--accent)}
+.note h3{margin:18px 0 4px}.note ul{margin:4px 0;padding-left:22px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Onest,system-ui,-apple-system,"Segoe UI",sans-serif}
+aside{background:var(--side);border-bottom:1px solid var(--line);padding:14px max(16px,calc((100% - 900px)/2 + 16px)) 0;position:sticky;top:0;z-index:5}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:#aab2da;font:inherit;font-weight:600;padding:10px 14px;border-radius:8px 8px 0 0;cursor:pointer}
+nav button:hover{color:#fff}
+nav button.on{background:#232a5a;color:#fff;border-bottom-color:#a78bfa}
+main{max-width:900px;margin:0 auto;padding:8px 16px 40px}
+@media(max-width:760px){nav button{padding:9px 10px;font-size:.88rem}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mrow select{width:100%}.okt{color:var(--ok)}.badt{color:var(--bad)}
+input[type=search]{font:inherit;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 14px;width:100%}
+@media(max-width:760px){.mrow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside><div class="brand"><div class="logo">&lt;/&gt;</div><div><h1 id="title"></h1><p id="subtitle"></p></div></div><nav id="nav"></nav></aside>
+<main id="main"></main>
+
+<script>
+/* =====================================================================
+   1. ВАШІ ДАНІ — міняйте тільки цей блок
+   ===================================================================== */
+let SITE = { title: "Інженерія програмного забезпечення", subtitle: "Підготовка до сесії" };
+let TOPICS = { 1: "Тема 1", 2: "Тема 2" };
+// Питання краще тримати у файлі data.json поруч з index.html (дивіться приклад).
+// Якщо data.json немає, використовуються ці приклади.
+// q — питання; o — варіанти; a — номер правильного (0 = перший); l — рівень 1-3; t — тема; h — підказка
+let QUESTIONS = [
+  { t:1, l:1, q:"Приклад питання. Скільки буде 2 + 2?", o:["3","4","5","22"], a:1 },
+];
+let NOTES = [ { h:"Розділ 1", items:["Перший пункт конспекту"] } ];
+
+const SESSION = { minutes: 20, count: 30 };
+
+/* =====================================================================
+   2. КОД ТРЕНАЖЕРА — нижче нічого міняти не треба
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LETTERS = "ABCDEFGH";
+
+let hist = LS.get("hist", {});        // id -> {n: спроб, ok: правильних, last: true/false}
+let results = LS.get("results", []);  // збережені сесії
+let tab = "free", fTopic = "all", fLevel = "all", onlyMistakes = false;
+let ses = null, timerId = null;
+
+
+const TABS = [["free","📚 Вільне тренування"],["exam","⏱ Режим сесії (екзамен)"],["notes","📖 Конспекти та шпаргалка"],["stats","📊 Статистика"]];
+function drawNav(){
+  $("#nav").innerHTML = TABS.map(([k,n]) => `<button class="${tab===k?"on":""}" data-t="${k}">${n}</button>`).join("");
+  $("#nav").querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; render(); });
+}
+function render(){ drawNav(); ({free:renderFree, exam:renderExam, notes:renderNotes, stats:renderStats})[tab](); }
+
+function mistakes(){ return QUESTIONS.filter(q => hist[q.id] && hist[q.id].last === false); }
+function record(q, ok){
+  const h = hist[q.id] || {n:0, ok:0};
+  h.n++; if (ok) h.ok++; h.last = ok; hist[q.id] = h; LS.set("hist", hist);
+}
+
+/* ---------- оцінювання ---------- */
+const isMatch = q => !!q.m;
+const isMulti = q => Array.isArray(q.a) && !q.m;
+const has = a => a !== undefined && (!Array.isArray(a) || a.some(x => x >= 0));
+function grade(q, a){
+  if (!has(a)) return 0;
+  if (isMatch(q)) return q.a.reduce((s, c, i) => s + (a[i] === c ? 1 : 0), 0) / q.a.length;
+  if (isMulti(q)){ const hit = a.filter(i => q.a.includes(i)).length; return Math.max(0, (hit - (a.length - hit)) / q.a.length); }
+  return a === q.a ? 1 : 0;
+}
+
+/* ---------- одне питання ---------- */
+function qHTML(q, idx, o){
+  const a = o.answers[q.id], done = o.done(q);
+  let body;
+  if (isMatch(q)){
+    body = q.m.items.map((it, k) => {
+      const cur = a ? a[k] : undefined, good = cur === q.a[k];
+      return `<div class="mrow"><span>${esc(it)}</span>` + (done
+        ? `<span class="${good?"okt":"badt"}">${esc(q.m.opts[cur] ?? "— не обрано")}${good?"":`<br><small>Правильно: ${esc(q.m.opts[q.a[k]])}</small>`}</span>`
+        : `<select data-k="${k}"><option value="-1">Оберіть…</option>${q.m.opts.map((t,j)=>`<option value="${j}" ${cur===j?"selected":""}>${esc(t)}</option>`).join("")}</select>`) + `</div>`;
+    }).join("");
+  } else {
+    body = q.o.map((t, i) => {
+      const sel = isMulti(q) ? (a||[]).includes(i) : a === i;
+      const right = isMulti(q) ? q.a.includes(i) : q.a === i;
+      let c = "opt";
+      if (done){ if (right) c += " ok"; else if (sel) c += " bad"; } else if (sel) c += " sel";
+      return `<button class="${c}" data-i="${i}" ${done?"disabled":""}><b>${LETTERS[i]}</b><span>${esc(t)}</span></button>`;
+    }).join("");
+  }
+  return `<div class="card q" data-id="${q.id}">
+    <div class="meta"><span class="tag">Питання ${idx+1} • Рівень ${q.l}</span><span>${esc(TOPICS[q.t]||"Тема "+q.t)}</span></div>
+    <h3>${esc(q.q)}</h3>
+    ${isMulti(q) ? `<div class="muted" style="margin:-4px 0 6px;font-size:.88rem">Кілька правильних відповідей</div>` : ""}
+    ${body}
+    ${o.check && !done && (isMulti(q) || isMatch(q)) ? `<div class="row"><button class="btn primary chk">Перевірити</button></div>` : ""}
+  </div>`;
+}
+function bind(card, q, answers, onChange){
+  card.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    const i = +b.dataset.i;
+    if (isMulti(q)){ const s = new Set(answers[q.id] || []); s.has(i) ? s.delete(i) : s.add(i); answers[q.id] = [...s].sort(); }
+    else answers[q.id] = i;
+    onChange(q, "opt", card);
+  });
+  card.querySelectorAll("select").forEach(sel => sel.onchange = () => {
+    const arr = answers[q.id] || []; arr[+sel.dataset.k] = +sel.value; answers[q.id] = arr; onChange(q, "sel", card);
+  });
+}
+
+/* ---------- вільне тренування ---------- */
+let freeAnswers = {}, freeDone = {};
+function renderFree(){
+  const list = QUESTIONS.filter(q =>
+    (fTopic==="all" || q.t==fTopic) && (fLevel==="all" || q.l==fLevel) &&
+    (!onlyMistakes || (hist[q.id] && hist[q.id].last===false)));
+  const ids = Object.keys(freeDone), checked = ids.length;
+  const right = ids.reduce((s, id) => s + grade(QUESTIONS[id], freeAnswers[id]), 0);
+  $("#main").innerHTML = `
+  <div class="card"><h2>Фільтрація та підбір завдань</h2>
+    <div class="muted">Оберіть тему та рівень складності для вільного тренування</div>
+    <div class="row">
+      <select id="ft"><option value="all">Усі теми</option>${Object.entries(TOPICS).map(([k,v])=>`<option value="${k}" ${fTopic==k?"selected":""}>${esc(v)}</option>`).join("")}</select>
+      <select id="fl"><option value="all">Усі рівні (1, 2, 3)</option>${[1,2,3].map(l=>`<option value="${l}" ${fLevel==l?"selected":""}>Рівень ${l}</option>`).join("")}</select>
+      <button class="btn" id="reset">Скинути відповіді</button>
+      <button class="btn ${onlyMistakes?"primary":""}" id="mist">Мої помилки (${mistakes().length})</button>
+    </div></div>
+  <div class="meta"><span>Показано запитань: ${list.length} з ${QUESTIONS.length}</span><span>Перевірено: ${checked} | Успішність: ${checked?Math.round(right/checked*100):0}%</span></div>
+  <div id="qs">${list.length ? list.map((q,i)=>qHTML(q,i,{answers:freeAnswers,done:q=>!!freeDone[q.id],check:true})).join("") : `<div class="card muted">Немає питань за цими умовами.</div>`}</div>`;
+  $("#ft").onchange = e => { fTopic = e.target.value; renderFree(); };
+  $("#fl").onchange = e => { fLevel = e.target.value; renderFree(); };
+  $("#reset").onclick = () => { freeAnswers = {}; freeDone = {}; renderFree(); };
+  $("#mist").onclick = () => { onlyMistakes = !onlyMistakes; renderFree(); };
+  const finish = q => { freeDone[q.id] = true; record(q, grade(q, freeAnswers[q.id]) === 1); renderFree(); };
+  document.querySelectorAll("#qs .q").forEach(card => {
+    const q = QUESTIONS[card.dataset.id];
+    bind(card, q, freeAnswers, (q, kind) => { if (!isMulti(q) && !isMatch(q)) finish(q); else if (kind === "opt") renderFree(); });
+    const chk = card.querySelector(".chk"); if (chk) chk.onclick = () => finish(q);
+  });
+}
+
+/* ---------- режим сесії ---------- */
+function renderExam(){
+  if (ses && !ses.finished) return drawExam();
+  if (ses && ses.finished) return drawResult();
+  $("#main").innerHTML = `<div class="card"><h2>Режим сесії</h2>
+    <ul><li>${SESSION.minutes} хвилин, ${Math.min(SESSION.count,QUESTIONS.length)} випадкових запитань із різних тем і рівнів</li>
+    <li>Правильні відповіді приховані до кінця</li>
+    <li>У підсумку — бал, статистика за темами, розбір помилок</li></ul>
+    <button class="btn primary" id="go">Почати сесію</button></div>`;
+  $("#go").onclick = startExam;
+}
+function startExam(){
+  const qs = [...QUESTIONS].sort(() => Math.random()-.5).slice(0, SESSION.count);
+  ses = { qs, answers:{}, end: Date.now()+SESSION.minutes*60000, finished:false };
+  timerId = setInterval(tick, 500); render();
+}
+function tick(){
+  const left = Math.max(0, ses.end - Date.now());
+  const el = $("#timer");
+  if (el) el.textContent = String(Math.floor(left/60000)).padStart(2,"0")+":"+String(Math.floor(left/1000)%60).padStart(2,"0");
+  if (left === 0) finishExam();
+}
+function drawExam(){
+  const count = () => ses.qs.filter(q => has(ses.answers[q.id])).length;
+  $("#main").innerHTML = `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div><b>Відповіли: <span id="cnt">${count()}</span> / ${ses.qs.length}</b></div>
+    <div class="timer" id="timer"></div><button class="btn primary" id="fin">Завершити</button></div>
+    <div id="qs">${ses.qs.map((q,i)=>qHTML(q,i,{answers:ses.answers,done:()=>false,check:false})).join("")}</div>`;
+  tick();
+  $("#fin").onclick = () => { if (confirm("Завершити сесію?")) finishExam(); };
+  document.querySelectorAll("#qs .q").forEach(card => {
+    const q = QUESTIONS[card.dataset.id];
+    bind(card, q, ses.answers, (q, kind) => {
+      if (kind === "opt") card.querySelectorAll(".opt").forEach(x => {
+        const a = ses.answers[q.id];
+        x.classList.toggle("sel", isMulti(q) ? a.includes(+x.dataset.i) : a === +x.dataset.i);
+      });
+      $("#cnt").textContent = count();
+    });
+  });
+}
+function finishExam(){
+  if (!ses || ses.finished) return;
+  clearInterval(timerId); ses.finished = true;
+  let score = 0;
+  ses.qs.forEach(q => { const g = grade(q, ses.answers[q.id]); score += g; record(q, g === 1); });
+  ses.score = Math.round(score*10)/10;
+  results.unshift({ d: new Date().toLocaleString("uk-UA"), mode:"Екзамен", s:ses.score, n:ses.qs.length });
+  LS.set("results", results); render();
+}
+function drawResult(){
+  const n = ses.qs.length, pct = Math.round(ses.score/n*100);
+  const wrong = ses.qs.filter(q => grade(q, ses.answers[q.id]) < 1);
+  const byTopic = {};
+  ses.qs.forEach(q => { const t = byTopic[q.t] ||= {n:0, ok:0}; t.n++; t.ok += grade(q, ses.answers[q.id]); });
+  $("#main").innerHTML = `<div class="card"><h2>Результат: ${ses.score} / ${n} (${pct}%)</h2>
+    ${Object.entries(byTopic).map(([t,v]) => `<div>${esc(TOPICS[t]||"Тема "+t)}: <b>${Math.round(v.ok/v.n*100)}%</b> <span class="muted">(${Math.round(v.ok*10)/10} з ${v.n})</span></div>`).join("")}
+    <div class="row"><button class="btn primary" id="again">Нова сесія</button></div></div>
+    <h2 style="margin-top:24px">Розбір помилок (${wrong.length})</h2>
+    ${wrong.length ? wrong.map((q,i)=>qHTML(q,i,{answers:ses.answers,done:()=>true,check:false})).join("") : `<div class="card">Помилок немає 🎉</div>`}`;
+  $("#again").onclick = () => { ses = null; render(); };
+}
+
+/* ---------- конспекти: шпаргалка з правильних відповідей ---------- */
+function answerText(q){
+  if (isMatch(q)) return q.m.items.map((it,k) => it+" → "+q.m.opts[q.a[k]]).join("; ");
+  if (isMulti(q)) return q.a.map(i => q.o[i]).join("; ");
+  return q.o[q.a];
+}
+function renderNotes(){
+  $("#main").innerHTML = `<div class="card note"><h2>Шпаргалка</h2>
+    <div class="muted">Правильні відповіді за темами. Можна шукати за словом.</div>
+    <div class="row"><input type="search" id="ns" placeholder="Пошук…"></div>
+    ${NOTES.map(n => `<h3>${esc(n.h)}</h3><ul>${n.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`).join("")}
+    <div id="nl"></div></div>`;
+  const draw = () => {
+    const f = $("#ns").value.trim().toLowerCase();
+    $("#nl").innerHTML = Object.entries(TOPICS).map(([t, name]) => {
+      const items = QUESTIONS.filter(q => q.t == t).map(q => [q, answerText(q)])
+        .filter(([q, a]) => !f || (q.q+" "+a).toLowerCase().includes(f));
+      return items.length ? `<h3>${esc(name)}</h3><ul>${items.map(([q,a]) => `<li>${esc(q.q)}<br><b style="color:var(--accent)">${esc(a)}</b></li>`).join("")}</ul>` : "";
+    }).join("") || `<p class="muted">Нічого не знайдено.</p>`;
+  };
+  $("#ns").oninput = draw; draw();
+}
+
+/* ---------- статистика ---------- */
+function renderStats(){
+  const rows = Object.keys(TOPICS).map(t => {
+    let n = 0, ok = 0;
+    QUESTIONS.filter(q => q.t == t).forEach(q => { const h = hist[q.id]; if (h){ n += h.n; ok += h.ok; } });
+    return { t, n, p: n ? Math.round(ok/n*100) : null };
+  });
+  const weak = rows.filter(r => r.p !== null).sort((a,b) => a.p-b.p)[0];
+  $("#main").innerHTML = `<div class="card"><h2>Точність за темами</h2>
+    ${rows.map(r => `<div style="margin-top:14px">${esc(TOPICS[r.t])}: <b>${r.p===null?"—":r.p+"%"}</b> <span class="muted">(${r.n} відповідей)</span>
+      <div class="bar"><i style="width:${r.p||0}%"></i></div></div>`).join("")}
+    <div class="muted">${weak ? "Найслабша тема — "+esc(TOPICS[weak.t])+": повторіть її в першу чергу." : "Відповідайте на питання, і тут з'явиться статистика."}</div></div>
+    <div class="card"><h2>Збережені результати</h2>
+    ${results.length ? `<div style="overflow-x:auto"><table><tr><th>Дата</th><th>Режим</th><th>Бал</th></tr>
+      ${results.slice(0,20).map(r=>`<tr><td>${esc(r.d)}</td><td>${esc(r.mode)}</td><td>${r.s} / ${r.n} (${Math.round(r.s/r.n*100)}%)</td></tr>`).join("")}</table></div>` : `<div class="muted">Поки немає. Пройдіть сесію в екзаменаційному режимі.</div>`}
+    <div class="row"><button class="btn" id="clr">Очистити статистику</button></div></div>`;
+  $("#clr").onclick = () => { if (confirm("Видалити всю статистику?")){ hist = {}; results = []; LS.set("hist",hist); LS.set("results",results); renderStats(); } };
+}
+
+function init(){
+  QUESTIONS.forEach((q, i) => q.id = i);
+  document.title = SITE.title + " — тренажер";
+  $("#title").textContent = SITE.title;
+  $("#subtitle").textContent = SITE.subtitle;
+  render();
+}
+fetch("data.json").then(r => r.ok ? r.json() : null).then(d => {
+  if (!d) return;
+  if (d.site) SITE = d.site;
+  if (d.topics) TOPICS = d.topics;
+  if (d.questions) QUESTIONS = d.questions;
+  if (d.notes) NOTES = d.notes;
+}).catch(() => {}).finally(init);
+</script>
+</body>
+</html>
