@@ -6,11 +6,11 @@
 <title>Навчальний тренажер</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0e1226;--card:#151a35;--card2:#1d2347;--text:#eceefb;--muted:#98a0c9;--accent:#a78bfa;--accent-text:#140d2e;--line:#2a3160;--ok:#4ade80;--bad:#fb923c;--side:#0a0d1f}
+:root{--navon:#232a5a;--navtext:#aab2da;color-scheme:dark;--bg:#0e1226;--card:#151a35;--card2:#1d2347;--text:#eceefb;--muted:#98a0c9;--accent:#a78bfa;--accent-text:#140d2e;--line:#2a3160;--ok:#4ade80;--bad:#fb923c;--side:#0a0d1f}
 *{box-sizing:border-box}
 .brand{display:flex;gap:12px;align-items:center}
-.logo{min-width:42px;height:42px;border-radius:8px;border:2px solid #a78bfa;color:#a78bfa;display:grid;place-items:center;font:700 .95rem ui-monospace,Menlo,monospace}
-.brand h1{margin:0;font-size:1.02rem;line-height:1.25}.brand p{margin:2px 0 0;color:#98a0c9;font-size:.8rem}
+.logo{min-width:42px;height:42px;border-radius:8px;border:2px solid var(--accent);color:var(--accent);display:grid;place-items:center;font:700 .95rem ui-monospace,Menlo,monospace}
+.brand h1{margin:0;font-size:1.02rem;line-height:1.25}.brand p{margin:2px 0 0;color:var(--muted);font-size:.8rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;margin:18px 0}
 h2{margin:0 0 6px;font-size:1.15rem}
 .muted{color:var(--muted)}
@@ -35,10 +35,11 @@ table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:8px 16
 .note h3{margin:18px 0 4px}.note ul{margin:4px 0;padding-left:22px}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Onest,system-ui,-apple-system,"Segoe UI",sans-serif}
 aside{background:var(--side);border-bottom:1px solid var(--line);padding:14px max(16px,calc((100% - 900px)/2 + 16px)) 0;position:sticky;top:0;z-index:5}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}
-nav button{background:none;border:0;border-bottom:3px solid transparent;color:#aab2da;font:inherit;font-weight:600;padding:10px 14px;border-radius:8px 8px 0 0;cursor:pointer}
+nav button{background:none;border:0;border-bottom:3px solid transparent;color:var(--navtext);font:inherit;font-weight:600;padding:10px 14px;border-radius:8px 8px 0 0;cursor:pointer}
 nav button:hover{color:#fff}
-nav button.on{background:#232a5a;color:#fff;border-bottom-color:#a78bfa}
+nav button.on{background:var(--navon);color:#fff;border-bottom-color:var(--accent)}
 main{max-width:900px;margin:0 auto;padding:8px 16px 40px}
 @media(max-width:760px){nav button{padding:9px 10px;font-size:.88rem}}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -49,7 +50,7 @@ input[type=search]{font:inherit;background:var(--card2);color:var(--text);border
 </style>
 </head>
 <body>
-<aside><div class="brand"><div class="logo">&lt;/&gt;</div><div><h1 id="title"></h1><p id="subtitle"></p></div></div><nav id="nav"></nav></aside>
+<aside><div class="top"><div class="brand"><div class="logo">&lt;/&gt;</div><div><h1 id="title"></h1><p id="subtitle"></p></div></div><select id="subj" aria-label="Інший предмет"></select></div><nav id="nav"></nav></aside>
 <main id="main"></main>
 
 <script>
@@ -79,8 +80,18 @@ const LS = {
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LETTERS = "ABCDEFGH";
 
-let hist = LS.get("hist", {});        // id -> {n: спроб, ok: правильних, last: true/false}
-let results = LS.get("results", []);  // збережені сесії
+const SUBJECTS = [
+  { id:"swe", icon:"</>", theme:{"bg": "#0e1226", "card": "#151a35", "card2": "#1d2347", "line": "#2a3160", "muted": "#98a0c9", "accent": "#a78bfa", "accent-text": "#140d2e", "side": "#0a0d1f", "navon": "#232a5a", "navtext": "#aab2da"}, name:"Інженерія програмного забезпечення", file:"data.json" },
+  { id:"asd", icon:"O(n)", theme:{"bg": "#0b1714", "card": "#11221e", "card2": "#19322c", "line": "#234339", "muted": "#8fb3a7", "accent": "#34d399", "accent-text": "#04201a", "side": "#07110f", "navon": "#1a3a31", "navtext": "#9cc9bb"}, name:"Алгоритми та структури даних", file:"data-asd.json" },
+  { id:"gdc", icon:"👥", theme:{"bg": "#1a120d", "card": "#251a13", "card2": "#33241a", "line": "#4a3425", "muted": "#b79d88", "accent": "#fb923c", "accent-text": "#2a1203", "side": "#120b07", "navon": "#3f2a1a", "navtext": "#d3b79f"}, name:"Групова динаміка та комунікації", file:"data-gdc.json" },
+  { id:"hci", icon:"🖱️", theme:{"bg": "#1a0e18", "card": "#251522", "card2": "#341d30", "line": "#4b2a46", "muted": "#b690ab", "accent": "#f472b6", "accent-text": "#2b0a1e", "side": "#12080f", "navon": "#412140", "navtext": "#d9a9cd"}, name:"Людино-машинна взаємодія", file:"data-hci.json" },
+  { id:"civ", icon:"⚖️", theme:{"bg": "#0a1620", "card": "#102130", "card2": "#17314a", "line": "#223f5c", "muted": "#8aaec7", "accent": "#38bdf8", "accent-text": "#04202e", "side": "#070f16", "navon": "#173552", "navtext": "#9ec3dc"}, name:"Цінності громадянського суспільства", file:"data-civ.json" },
+];
+const SUBJ = SUBJECTS.find(x => x.id === location.hash.slice(1)) || SUBJECTS[0];
+Object.entries(SUBJ.theme).forEach(([k, v]) => document.documentElement.style.setProperty("--" + k, v));
+const K = SUBJ.id === "swe" ? "" : SUBJ.id + ":";   // для першого предмета ключі лишаються старими, щоб статистика не зникла
+let hist = LS.get(K+"hist", {});        // id -> {n: спроб, ok: правильних, last: true/false}
+let results = LS.get(K+"results", []);  // збережені сесії
 let tab = "free", fTopic = "all", fLevel = "all", onlyMistakes = false;
 let ses = null, timerId = null;
 
@@ -90,12 +101,30 @@ function drawNav(){
   $("#nav").innerHTML = TABS.map(([k,n]) => `<button class="${tab===k?"on":""}" data-t="${k}">${n}</button>`).join("");
   $("#nav").querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; render(); });
 }
-function render(){ drawNav(); ({free:renderFree, exam:renderExam, notes:renderNotes, stats:renderStats})[tab](); }
+function render(){
+  drawNav();
+  if (!QUESTIONS.length){
+    $("#main").innerHTML = `<div class="card"><h2>Питання ще не додані</h2><p class="muted">Для предмета «${esc(SUBJ.name)}» поки немає тесту. Додайте файл <b>${esc(SUBJ.file)}</b> у репозиторій поруч з index.html, і тут з'являться питання.</p></div>`;
+    return;
+  }
+   ({free:renderFree, exam:renderExam, notes:renderNotes, stats:renderStats})[tab](); }
 
 function mistakes(){ return QUESTIONS.filter(q => hist[q.id] && hist[q.id].last === false); }
 function record(q, ok){
   const h = hist[q.id] || {n:0, ok:0};
-  h.n++; if (ok) h.ok++; h.last = ok; hist[q.id] = h; LS.set("hist", hist);
+  h.n++; if (ok) h.ok++; h.last = ok; hist[q.id] = h; LS.set(K+"hist", hist);
+}
+
+/* ---------- випадковий порядок варіантів ---------- */
+function shuffleQ(q){
+  const cur = q.m ? q.m.opts : q.o;
+  if (!q.src) q.src = { o: cur.slice(), a: Array.isArray(q.a) ? q.a.slice() : q.a };
+  const idx = cur.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  const inv = []; idx.forEach((old, nw) => inv[old] = nw);
+  const opts = idx.map(i => q.src.o[i]);
+  q.a = Array.isArray(q.src.a) ? q.src.a.map(i => inv[i]) : inv[q.src.a];
+  if (q.m) q.m.opts = opts; else q.o = opts;
 }
 
 /* ---------- оцінювання ---------- */
@@ -170,7 +199,7 @@ function renderFree(){
   <div id="qs">${list.length ? list.map((q,i)=>qHTML(q,i,{answers:freeAnswers,done:q=>!!freeDone[q.id],check:true})).join("") : `<div class="card muted">Немає питань за цими умовами.</div>`}</div>`;
   $("#ft").onchange = e => { fTopic = e.target.value; renderFree(); };
   $("#fl").onchange = e => { fLevel = e.target.value; renderFree(); };
-  $("#reset").onclick = () => { freeAnswers = {}; freeDone = {}; renderFree(); };
+  $("#reset").onclick = () => { freeAnswers = {}; freeDone = {}; QUESTIONS.forEach(q => { if (!(ses && ses.qs.includes(q))) shuffleQ(q); }); renderFree(); };
   $("#mist").onclick = () => { onlyMistakes = !onlyMistakes; renderFree(); };
   const finish = q => { freeDone[q.id] = true; record(q, grade(q, freeAnswers[q.id]) === 1); renderFree(); };
   document.querySelectorAll("#qs .q").forEach(card => {
@@ -193,6 +222,7 @@ function renderExam(){
 }
 function startExam(){
   const qs = [...QUESTIONS].sort(() => Math.random()-.5).slice(0, SESSION.count);
+  qs.forEach(q => { if (!freeDone[q.id]){ delete freeAnswers[q.id]; shuffleQ(q); } });
   ses = { qs, answers:{}, end: Date.now()+SESSION.minutes*60000, finished:false };
   timerId = setInterval(tick, 500); render();
 }
@@ -228,7 +258,7 @@ function finishExam(){
   ses.qs.forEach(q => { const g = grade(q, ses.answers[q.id]); score += g; record(q, g === 1); });
   ses.score = Math.round(score*10)/10;
   results.unshift({ d: new Date().toLocaleString("uk-UA"), mode:"Екзамен", s:ses.score, n:ses.qs.length });
-  LS.set("results", results); render();
+  LS.set(K+"results", results); render();
 }
 function drawResult(){
   const n = ses.qs.length, pct = Math.round(ses.score/n*100);
@@ -282,18 +312,26 @@ function renderStats(){
     ${results.length ? `<div style="overflow-x:auto"><table><tr><th>Дата</th><th>Режим</th><th>Бал</th></tr>
       ${results.slice(0,20).map(r=>`<tr><td>${esc(r.d)}</td><td>${esc(r.mode)}</td><td>${r.s} / ${r.n} (${Math.round(r.s/r.n*100)}%)</td></tr>`).join("")}</table></div>` : `<div class="muted">Поки немає. Пройдіть сесію в екзаменаційному режимі.</div>`}
     <div class="row"><button class="btn" id="clr">Очистити статистику</button></div></div>`;
-  $("#clr").onclick = () => { if (confirm("Видалити всю статистику?")){ hist = {}; results = []; LS.set("hist",hist); LS.set("results",results); renderStats(); } };
+  $("#clr").onclick = () => { if (confirm("Видалити всю статистику?")){ hist = {}; results = []; LS.set(K+"hist",hist); LS.set(K+"results",results); renderStats(); } };
 }
 
 function init(){
+  $(".logo").textContent = SUBJ.icon;
+  const fav = document.createElement("link"); fav.rel = "icon";
+  fav.href = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="${SUBJ.theme.accent}"/><text x="50" y="66" font-size="${SUBJ.icon.length>2&&!/\p{Emoji}/u.test(SUBJ.icon)?34:52}" text-anchor="middle" font-family="monospace" font-weight="700" fill="${SUBJ.theme["accent-text"]}">${SUBJ.icon.replace(/</g,"&lt;")}</text></svg>`);
+  document.head.appendChild(fav);
+  QUESTIONS.forEach(shuffleQ);
+  const sel = $("#subj");
+  sel.innerHTML = `<option value="">Інший предмет</option>` + SUBJECTS.filter(x => x.id !== SUBJ.id).map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join("");
+  sel.onchange = () => { if (sel.value){ location.hash = sel.value; location.reload(); } };
   QUESTIONS.forEach((q, i) => q.id = i);
   document.title = SITE.title + " — тренажер";
   $("#title").textContent = SITE.title;
   $("#subtitle").textContent = SITE.subtitle;
   render();
 }
-fetch("data.json").then(r => r.ok ? r.json() : null).then(d => {
-  if (!d) return;
+fetch(SUBJ.file).then(r => r.ok ? r.json() : null).then(d => {
+  if (!d){ SITE = { title: SUBJ.name, subtitle: "Питання ще не додані" }; TOPICS = {}; QUESTIONS = []; NOTES = []; return; }
   if (d.site) SITE = d.site;
   if (d.topics) TOPICS = d.topics;
   if (d.questions) QUESTIONS = d.questions;
