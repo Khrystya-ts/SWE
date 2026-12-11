@@ -47,6 +47,20 @@ main{max-width:900px;margin:0 auto;padding:8px 16px 40px}
 .mrow select{width:100%}.okt{color:var(--ok)}.badt{color:var(--bad)}
 input[type=search]{font:inherit;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 14px;width:100%}
 @media(max-width:760px){.mrow{grid-template-columns:1fr}}
+.mrow .mi{display:flex;flex-direction:column;gap:4px}.mrow .mi small{color:var(--muted)}
+input.fill{font:inherit;background:var(--card2);color:var(--text);border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;width:100%;margin-top:6px}
+input.fill:disabled{opacity:1}
+.exambar{position:sticky;top:0;z-index:6;margin:0 0 18px;border-radius:0 0 10px 10px;box-shadow:0 8px 18px rgba(0,0,0,.4);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px}
+body.exam aside{position:static}
+.dg{display:block;width:100%;height:auto}
+.dg .t,.dg .tr,.dg .tg,.dg .tm,.dg .ts{font:600 12px Onest,system-ui,sans-serif;fill:var(--text)}
+.dg .tr{fill:var(--accent)}.dg .tg{fill:var(--accent);font-weight:700}.dg .tm{fill:var(--muted);font-weight:400}.dg .ts{font-size:10px}
+.dg .l,.dg .a{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dg .l{stroke:var(--text)}.dg .a{stroke:var(--accent)}.dg .ds{stroke-dasharray:4 3}
+.dg .mk{fill:var(--accent)}
+.dg .b{fill:var(--card2);stroke:var(--text);stroke-width:1.5}
+.dg .b2{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3}
+.dg .h,.dg .h2{fill:color-mix(in srgb,var(--accent) 35%,var(--card2));stroke:var(--text);stroke-width:1.5}
 </style>
 </head>
 <body>
@@ -82,7 +96,7 @@ const LETTERS = "ABCDEFGH";
 
 const SUBJECTS = [
   { id:"swe", icon:"</>", theme:{"bg": "#0e1226", "card": "#151a35", "card2": "#1d2347", "line": "#2a3160", "muted": "#98a0c9", "accent": "#a78bfa", "accent-text": "#140d2e", "side": "#0a0d1f", "navon": "#232a5a", "navtext": "#aab2da"}, name:"Інженерія програмного забезпечення", file:"data.json" },
-  { id:"asd", icon:"O(n)", theme:{"bg": "#0b1714", "card": "#11221e", "card2": "#19322c", "line": "#234339", "muted": "#8fb3a7", "accent": "#34d399", "accent-text": "#04201a", "side": "#07110f", "navon": "#1a3a31", "navtext": "#9cc9bb"}, name:"Алгоритми та структури даних", file:"data-asd.json" },
+  { id:"asd", icon:"O(n)", theme:{"bg": "#16171c", "card": "#1e2026", "card2": "#2a2d36", "line": "#3a3e4a", "muted": "#a3a7b5", "accent": "#e2b765", "accent-text": "#241a06", "side": "#111216", "navon": "#2f323d", "navtext": "#b9bdcb"}, name:"Алгоритми та структури даних", file:"data-asd.json" },
   { id:"gdc", icon:"👥", theme:{"bg": "#1a120d", "card": "#251a13", "card2": "#33241a", "line": "#4a3425", "muted": "#b79d88", "accent": "#fb923c", "accent-text": "#2a1203", "side": "#120b07", "navon": "#3f2a1a", "navtext": "#d3b79f"}, name:"Групова динаміка та комунікації", file:"data-gdc.json" },
   { id:"hci", icon:"🖱️", theme:{"bg": "#1a0e18", "card": "#251522", "card2": "#341d30", "line": "#4b2a46", "muted": "#b690ab", "accent": "#f472b6", "accent-text": "#2b0a1e", "side": "#12080f", "navon": "#412140", "navtext": "#d9a9cd"}, name:"Людино-машинна взаємодія", file:"data-hci.json" },
   { id:"civ", icon:"⚖️", theme:{"bg": "#0a1620", "card": "#102130", "card2": "#17314a", "line": "#223f5c", "muted": "#8aaec7", "accent": "#38bdf8", "accent-text": "#04202e", "side": "#070f16", "navon": "#173552", "navtext": "#9ec3dc"}, name:"Цінності громадянського суспільства", file:"data-civ.json" },
@@ -102,6 +116,7 @@ function drawNav(){
   $("#nav").querySelectorAll("[data-t]").forEach(b => b.onclick = () => { tab = b.dataset.t; render(); });
 }
 function render(){
+  document.body.classList.toggle("exam", tab === "exam" && !!ses && !ses.finished);
   drawNav();
   if (!QUESTIONS.length){
     $("#main").innerHTML = `<div class="card"><h2>Питання ще не додані</h2><p class="muted">Для предмета «${esc(SUBJ.name)}» поки немає тесту. Додайте файл <b>${esc(SUBJ.file)}</b> у репозиторій поруч з index.html, і тут з'являться питання.</p></div>`;
@@ -117,6 +132,7 @@ function record(q, ok){
 
 /* ---------- випадковий порядок варіантів ---------- */
 function shuffleQ(q){
+  if (q.f || (q.m && q.m.keep)) return;
   const cur = q.m ? q.m.opts : q.o;
   if (!q.src) q.src = { o: cur.slice(), a: Array.isArray(q.a) ? q.a.slice() : q.a };
   const idx = cur.map((_, i) => i);
@@ -129,10 +145,13 @@ function shuffleQ(q){
 
 /* ---------- оцінювання ---------- */
 const isMatch = q => !!q.m;
+const isFill = q => !!q.f;
 const isMulti = q => Array.isArray(q.a) && !q.m;
-const has = a => a !== undefined && (!Array.isArray(a) || a.some(x => x >= 0));
+const nrm = t => String(t).toLowerCase().replace(/[’`ʼ]/g, "'").replace(/\s+/g, " ").trim();
+const has = a => a !== undefined && (typeof a === "string" ? a.trim() !== "" : !Array.isArray(a) || a.some(x => x >= 0));
 function grade(q, a){
   if (!has(a)) return 0;
+  if (isFill(q)) return q.f.ans.some(x => nrm(x) === nrm(a)) ? 1 : 0;
   if (isMatch(q)) return q.a.reduce((s, c, i) => s + (a[i] === c ? 1 : 0), 0) / q.a.length;
   if (isMulti(q)){ const hit = a.filter(i => q.a.includes(i)).length; return Math.max(0, (hit - (a.length - hit)) / q.a.length); }
   return a === q.a ? 1 : 0;
@@ -145,10 +164,15 @@ function qHTML(q, idx, o){
   if (isMatch(q)){
     body = q.m.items.map((it, k) => {
       const cur = a ? a[k] : undefined, good = cur === q.a[k];
-      return `<div class="mrow"><span>${esc(it)}</span>` + (done
+      const pic = q.m.svg && q.m.svg[k];
+      return `<div class="mrow"><span class="mi">${pic ? pic + `<small>${esc(it)}</small>` : esc(it)}</span>` + (done
         ? `<span class="${good?"okt":"badt"}">${esc(q.m.opts[cur] ?? "— не обрано")}${good?"":`<br><small>Правильно: ${esc(q.m.opts[q.a[k]])}</small>`}</span>`
         : `<select data-k="${k}"><option value="-1">Оберіть…</option>${q.m.opts.map((t,j)=>`<option value="${j}" ${cur===j?"selected":""}>${esc(t)}</option>`).join("")}</select>`) + `</div>`;
     }).join("");
+  } else if (isFill(q)){
+    const good = done && grade(q, a) === 1;
+    body = `<input class="fill" type="text" autocomplete="off" placeholder="Введіть слово…" value="${esc(a || "")}" ${done ? "disabled" : ""}>` +
+      (done ? `<div class="${good ? "okt" : "badt"}" style="margin-top:8px">${good ? "Правильно" : "Правильна відповідь: <b>" + esc(q.f.ans[0]) + "</b>"}</div>` : "");
   } else {
     body = q.o.map((t, i) => {
       const sel = isMulti(q) ? (a||[]).includes(i) : a === i;
@@ -163,7 +187,7 @@ function qHTML(q, idx, o){
     <h3>${esc(q.q)}</h3>
     ${isMulti(q) ? `<div class="muted" style="margin:-4px 0 6px;font-size:.88rem">Кілька правильних відповідей</div>` : ""}
     ${body}
-    ${o.check && !done && (isMulti(q) || isMatch(q)) ? `<div class="row"><button class="btn primary chk">Перевірити</button></div>` : ""}
+    ${o.check && !done && (isMulti(q) || isMatch(q) || isFill(q)) ? `<div class="row"><button class="btn primary chk">Перевірити</button></div>` : ""}
   </div>`;
 }
 function bind(card, q, answers, onChange){
@@ -172,6 +196,10 @@ function bind(card, q, answers, onChange){
     if (isMulti(q)){ const s = new Set(answers[q.id] || []); s.has(i) ? s.delete(i) : s.add(i); answers[q.id] = [...s].sort(); }
     else answers[q.id] = i;
     onChange(q, "opt", card);
+  });
+  card.querySelectorAll("input.fill").forEach(inp => {
+    inp.oninput = () => { answers[q.id] = inp.value; onChange(q, "inp", card); };
+    inp.onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); const c = card.querySelector(".chk"); if (c) c.click(); } };
   });
   card.querySelectorAll("select").forEach(sel => sel.onchange = () => {
     const arr = answers[q.id] || []; arr[+sel.dataset.k] = +sel.value; answers[q.id] = arr; onChange(q, "sel", card);
@@ -204,7 +232,7 @@ function renderFree(){
   const finish = q => { freeDone[q.id] = true; record(q, grade(q, freeAnswers[q.id]) === 1); renderFree(); };
   document.querySelectorAll("#qs .q").forEach(card => {
     const q = QUESTIONS[card.dataset.id];
-    bind(card, q, freeAnswers, (q, kind) => { if (!isMulti(q) && !isMatch(q)) finish(q); else if (kind === "opt") renderFree(); });
+    bind(card, q, freeAnswers, (q, kind) => { if (!isMulti(q) && !isMatch(q) && !isFill(q)) finish(q); else if (kind === "opt") renderFree(); });
     const chk = card.querySelector(".chk"); if (chk) chk.onclick = () => finish(q);
   });
 }
@@ -234,7 +262,7 @@ function tick(){
 }
 function drawExam(){
   const count = () => ses.qs.filter(q => has(ses.answers[q.id])).length;
-  $("#main").innerHTML = `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+  $("#main").innerHTML = `<div class="card exambar">
     <div><b>Відповіли: <span id="cnt">${count()}</span> / ${ses.qs.length}</b></div>
     <div class="timer" id="timer"></div><button class="btn primary" id="fin">Завершити</button></div>
     <div id="qs">${ses.qs.map((q,i)=>qHTML(q,i,{answers:ses.answers,done:()=>false,check:false})).join("")}</div>`;
@@ -275,6 +303,7 @@ function drawResult(){
 
 /* ---------- конспекти: шпаргалка з правильних відповідей ---------- */
 function answerText(q){
+  if (isFill(q)) return q.f.ans.join(" / ");
   if (isMatch(q)) return q.m.items.map((it,k) => it+" → "+q.m.opts[q.a[k]]).join("; ");
   if (isMulti(q)) return q.a.map(i => q.o[i]).join("; ");
   return q.o[q.a];
@@ -330,8 +359,9 @@ function init(){
   $("#subtitle").textContent = SITE.subtitle;
   render();
 }
-fetch(SUBJ.file).then(r => r.ok ? r.json() : null).then(d => {
-  if (!d){ SITE = { title: SUBJ.name, subtitle: "Питання ще не додані" }; TOPICS = {}; QUESTIONS = []; NOTES = []; return; }
+fetch(SUBJ.file).then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
+  SITE = { title: SUBJ.name, subtitle: "Підготовка до сесії" };   // назва предмета за замовчуванням, а не першого предмета
+  if (!d){ SITE.subtitle = "Питання ще не додані"; TOPICS = {}; QUESTIONS = []; NOTES = []; return; }
   if (d.site) SITE = d.site;
   if (d.topics) TOPICS = d.topics;
   if (d.questions) QUESTIONS = d.questions;
