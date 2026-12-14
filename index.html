@@ -52,6 +52,7 @@ input.fill{font:inherit;background:var(--card2);color:var(--text);border:1.5px s
 input.fill:disabled{opacity:1}
 .exambar{position:sticky;top:0;z-index:6;margin:0 0 18px;border-radius:0 0 10px 10px;box-shadow:0 8px 18px rgba(0,0,0,.4);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px}
 body.exam aside{position:static}
+.qimg{display:block;max-width:100%;height:auto;margin:0 0 14px;border-radius:8px;background:#fff}
 .dg{display:block;width:100%;height:auto}
 .dg .t,.dg .tr,.dg .tg,.dg .tm,.dg .ts{font:600 12px Onest,system-ui,sans-serif;fill:var(--text)}
 .dg .tr{fill:var(--accent)}.dg .tg{fill:var(--accent);font-weight:700}.dg .tm{fill:var(--muted);font-weight:400}.dg .ts{font-size:10px}
@@ -146,12 +147,13 @@ function shuffleQ(q){
 /* ---------- оцінювання ---------- */
 const isMatch = q => !!q.m;
 const isFill = q => !!q.f;
+const fAns = q => Array.isArray(q.f) ? q.f : (q.f.ans || []);   // f: ["слово"] або f: {ans:[...]}
 const isMulti = q => Array.isArray(q.a) && !q.m;
 const nrm = t => String(t).toLowerCase().replace(/[’`ʼ]/g, "'").replace(/\s+/g, " ").trim();
 const has = a => a !== undefined && (typeof a === "string" ? a.trim() !== "" : !Array.isArray(a) || a.some(x => x >= 0));
 function grade(q, a){
   if (!has(a)) return 0;
-  if (isFill(q)) return q.f.ans.some(x => nrm(x) === nrm(a)) ? 1 : 0;
+  if (isFill(q)) return fAns(q).some(x => nrm(x) === nrm(a)) ? 1 : 0;
   if (isMatch(q)) return q.a.reduce((s, c, i) => s + (a[i] === c ? 1 : 0), 0) / q.a.length;
   if (isMulti(q)){ const hit = a.filter(i => q.a.includes(i)).length; return Math.max(0, (hit - (a.length - hit)) / q.a.length); }
   return a === q.a ? 1 : 0;
@@ -172,7 +174,7 @@ function qHTML(q, idx, o){
   } else if (isFill(q)){
     const good = done && grade(q, a) === 1;
     body = `<input class="fill" type="text" autocomplete="off" placeholder="Введіть слово…" value="${esc(a || "")}" ${done ? "disabled" : ""}>` +
-      (done ? `<div class="${good ? "okt" : "badt"}" style="margin-top:8px">${good ? "Правильно" : "Правильна відповідь: <b>" + esc(q.f.ans[0]) + "</b>"}</div>` : "");
+      (done ? `<div class="${good ? "okt" : "badt"}" style="margin-top:8px">${good ? "Правильно" : "Правильна відповідь: <b>" + esc(fAns(q)[0]) + "</b>"}</div>` : "");
   } else {
     body = q.o.map((t, i) => {
       const sel = isMulti(q) ? (a||[]).includes(i) : a === i;
@@ -185,6 +187,7 @@ function qHTML(q, idx, o){
   return `<div class="card q" data-id="${q.id}">
     <div class="meta"><span class="tag">Питання ${idx+1} • Рівень ${q.l}</span><span>${esc(TOPICS[q.t]||"Тема "+q.t)}</span></div>
     <h3>${esc(q.q)}</h3>
+    ${q.img ? `<img class="qimg" src="${esc(q.img)}" alt="Рисунок до питання">` : ""}
     ${isMulti(q) ? `<div class="muted" style="margin:-4px 0 6px;font-size:.88rem">Кілька правильних відповідей</div>` : ""}
     ${body}
     ${o.check && !done && (isMulti(q) || isMatch(q) || isFill(q)) ? `<div class="row"><button class="btn primary chk">Перевірити</button></div>` : ""}
@@ -303,7 +306,7 @@ function drawResult(){
 
 /* ---------- конспекти: шпаргалка з правильних відповідей ---------- */
 function answerText(q){
-  if (isFill(q)) return q.f.ans.join(" / ");
+  if (isFill(q)) return fAns(q).join(" / ");
   if (isMatch(q)) return q.m.items.map((it,k) => it+" → "+q.m.opts[q.a[k]]).join("; ");
   if (isMulti(q)) return q.a.map(i => q.o[i]).join("; ");
   return q.o[q.a];
