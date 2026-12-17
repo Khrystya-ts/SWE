@@ -49,10 +49,11 @@ input[type=search]{font:inherit;background:var(--card2);color:var(--text);border
 @media(max-width:760px){.mrow{grid-template-columns:1fr}}
 .mrow .mi{display:flex;flex-direction:column;gap:4px}.mrow .mi small{color:var(--muted)}
 input.fill{font:inherit;background:var(--card2);color:var(--text);border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;width:100%;margin-top:6px}
-input.fill:disabled{opacity:1}
+input.fill:disabled,textarea.fill:disabled{opacity:1}
+textarea.fill{font:inherit;background:var(--card2);color:var(--text);border:1.5px solid var(--line);border-radius:8px;padding:10px 14px;width:100%;margin-top:6px;resize:vertical}
+.qimg{display:block;max-width:100%;height:auto;margin:0 0 14px;border-radius:8px;background:#fff}
 .exambar{position:sticky;top:0;z-index:6;margin:0 0 18px;border-radius:0 0 10px 10px;box-shadow:0 8px 18px rgba(0,0,0,.4);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 18px}
 body.exam aside{position:static}
-.qimg{display:block;max-width:100%;height:auto;margin:0 0 14px;border-radius:8px;background:#fff}
 .dg{display:block;width:100%;height:auto}
 .dg .t,.dg .tr,.dg .tg,.dg .tm,.dg .ts{font:600 12px Onest,system-ui,sans-serif;fill:var(--text)}
 .dg .tr{fill:var(--accent)}.dg .tg{fill:var(--accent);font-weight:700}.dg .tm{fill:var(--muted);font-weight:400}.dg .ts{font-size:10px}
@@ -123,7 +124,9 @@ function render(){
     $("#main").innerHTML = `<div class="card"><h2>Питання ще не додані</h2><p class="muted">Для предмета «${esc(SUBJ.name)}» поки немає тесту. Додайте файл <b>${esc(SUBJ.file)}</b> у репозиторій поруч з index.html, і тут з'являться питання.</p></div>`;
     return;
   }
-   ({free:renderFree, exam:renderExam, notes:renderNotes, stats:renderStats})[tab](); }
+  try { ({free:renderFree, exam:renderExam, notes:renderNotes, stats:renderStats})[tab](); }
+  catch(e){ console.error(e); $("#main").innerHTML = `<div class="card"><h2>Помилка в даних питань</h2><p class="muted">Файл ${esc(SUBJ.file)} містить питання у форматі, якого сайт не розуміє. Оновіть index.html і data-файл.<br><small>${esc(e.message)}</small></p></div>`; }
+}
 
 function mistakes(){ return QUESTIONS.filter(q => hist[q.id] && hist[q.id].last === false); }
 function record(q, ok){
@@ -133,7 +136,7 @@ function record(q, ok){
 
 /* ---------- випадковий порядок варіантів ---------- */
 function shuffleQ(q){
-  if (q.f || (q.m && q.m.keep)) return;
+  if (q.f || q.open || (q.m && q.m.keep)) return;
   const cur = q.m ? q.m.opts : q.o;
   if (!q.src) q.src = { o: cur.slice(), a: Array.isArray(q.a) ? q.a.slice() : q.a };
   const idx = cur.map((_, i) => i);
@@ -147,12 +150,14 @@ function shuffleQ(q){
 /* ---------- оцінювання ---------- */
 const isMatch = q => !!q.m;
 const isFill = q => !!q.f;
+const isOpen = q => !!q.open;
 const fAns = q => Array.isArray(q.f) ? q.f : (q.f.ans || []);   // f: ["слово"] або f: {ans:[...]}
 const isMulti = q => Array.isArray(q.a) && !q.m;
 const nrm = t => String(t).toLowerCase().replace(/[’`ʼ]/g, "'").replace(/\s+/g, " ").trim();
 const has = a => a !== undefined && (typeof a === "string" ? a.trim() !== "" : !Array.isArray(a) || a.some(x => x >= 0));
 function grade(q, a){
   if (!has(a)) return 0;
+  if (isOpen(q)){ const t = nrm(a), kw = q.open.kw || []; if (!kw.length) return 0; const r = kw.filter(g => g.some(x => t.includes(nrm(x)))).length / kw.length; return r >= 0.6 ? 1 : r; }
   if (isFill(q)) return fAns(q).some(x => nrm(x) === nrm(a)) ? 1 : 0;
   if (isMatch(q)) return q.a.reduce((s, c, i) => s + (a[i] === c ? 1 : 0), 0) / q.a.length;
   if (isMulti(q)){ const hit = a.filter(i => q.a.includes(i)).length; return Math.max(0, (hit - (a.length - hit)) / q.a.length); }
@@ -171,6 +176,10 @@ function qHTML(q, idx, o){
         ? `<span class="${good?"okt":"badt"}">${esc(q.m.opts[cur] ?? "— не обрано")}${good?"":`<br><small>Правильно: ${esc(q.m.opts[q.a[k]])}</small>`}</span>`
         : `<select data-k="${k}"><option value="-1">Оберіть…</option>${q.m.opts.map((t,j)=>`<option value="${j}" ${cur===j?"selected":""}>${esc(t)}</option>`).join("")}</select>`) + `</div>`;
     }).join("");
+  } else if (isOpen(q)){
+    const g = done ? grade(q, a) : 0;
+    body = `<textarea class="fill" rows="4" placeholder="Напишіть відповідь своїми словами…" ${done ? "disabled" : ""}>${esc(a || "")}</textarea>` +
+      (done ? `<div class="${g === 1 ? "okt" : "badt"}" style="margin-top:8px">${g === 1 ? "Зараховано" : "Не зараховано (враховано ключових смислів: " + Math.round(g * 100) + " %)"}</div><div class="hint"><b>Еталонна відповідь:</b> ${esc(q.open.ref)}</div>` : "");
   } else if (isFill(q)){
     const good = done && grade(q, a) === 1;
     body = `<input class="fill" type="text" autocomplete="off" placeholder="Введіть слово…" value="${esc(a || "")}" ${done ? "disabled" : ""}>` +
@@ -190,7 +199,7 @@ function qHTML(q, idx, o){
     ${q.img ? `<img class="qimg" src="${esc(q.img)}" alt="Рисунок до питання">` : ""}
     ${isMulti(q) ? `<div class="muted" style="margin:-4px 0 6px;font-size:.88rem">Кілька правильних відповідей</div>` : ""}
     ${body}
-    ${o.check && !done && (isMulti(q) || isMatch(q) || isFill(q)) ? `<div class="row"><button class="btn primary chk">Перевірити</button></div>` : ""}
+    ${o.check && !done && (isMulti(q) || isMatch(q) || isFill(q) || isOpen(q)) ? `<div class="row"><button class="btn primary chk">Перевірити</button></div>` : ""}
   </div>`;
 }
 function bind(card, q, answers, onChange){
@@ -200,9 +209,9 @@ function bind(card, q, answers, onChange){
     else answers[q.id] = i;
     onChange(q, "opt", card);
   });
-  card.querySelectorAll("input.fill").forEach(inp => {
+  card.querySelectorAll("input.fill, textarea.fill").forEach(inp => {
     inp.oninput = () => { answers[q.id] = inp.value; onChange(q, "inp", card); };
-    inp.onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); const c = card.querySelector(".chk"); if (c) c.click(); } };
+    inp.onkeydown = e => { if (e.key === "Enter" && inp.tagName === "INPUT"){ e.preventDefault(); const c = card.querySelector(".chk"); if (c) c.click(); } };
   });
   card.querySelectorAll("select").forEach(sel => sel.onchange = () => {
     const arr = answers[q.id] || []; arr[+sel.dataset.k] = +sel.value; answers[q.id] = arr; onChange(q, "sel", card);
@@ -212,6 +221,7 @@ function bind(card, q, answers, onChange){
 /* ---------- вільне тренування ---------- */
 let freeAnswers = {}, freeDone = {};
 function renderFree(){
+  const levels = [...new Set(QUESTIONS.map(q => q.l))].sort();
   const list = QUESTIONS.filter(q =>
     (fTopic==="all" || q.t==fTopic) && (fLevel==="all" || q.l==fLevel) &&
     (!onlyMistakes || (hist[q.id] && hist[q.id].last===false)));
@@ -222,7 +232,7 @@ function renderFree(){
     <div class="muted">Оберіть тему та рівень складності для вільного тренування</div>
     <div class="row">
       <select id="ft"><option value="all">Усі теми</option>${Object.entries(TOPICS).map(([k,v])=>`<option value="${k}" ${fTopic==k?"selected":""}>${esc(v)}</option>`).join("")}</select>
-      <select id="fl"><option value="all">Усі рівні (1, 2, 3)</option>${[1,2,3].map(l=>`<option value="${l}" ${fLevel==l?"selected":""}>Рівень ${l}</option>`).join("")}</select>
+      <select id="fl"><option value="all">Усі рівні (${levels.join(", ")})</option>${levels.map(l=>`<option value="${l}" ${fLevel==l?"selected":""}>Рівень ${l}</option>`).join("")}</select>
       <button class="btn" id="reset">Скинути відповіді</button>
       <button class="btn ${onlyMistakes?"primary":""}" id="mist">Мої помилки (${mistakes().length})</button>
     </div></div>
@@ -235,7 +245,7 @@ function renderFree(){
   const finish = q => { freeDone[q.id] = true; record(q, grade(q, freeAnswers[q.id]) === 1); renderFree(); };
   document.querySelectorAll("#qs .q").forEach(card => {
     const q = QUESTIONS[card.dataset.id];
-    bind(card, q, freeAnswers, (q, kind) => { if (!isMulti(q) && !isMatch(q) && !isFill(q)) finish(q); else if (kind === "opt") renderFree(); });
+    bind(card, q, freeAnswers, (q, kind) => { if (!isMulti(q) && !isMatch(q) && !isFill(q) && !isOpen(q)) finish(q); else if (kind === "opt") renderFree(); });
     const chk = card.querySelector(".chk"); if (chk) chk.onclick = () => finish(q);
   });
 }
@@ -306,6 +316,7 @@ function drawResult(){
 
 /* ---------- конспекти: шпаргалка з правильних відповідей ---------- */
 function answerText(q){
+  if (isOpen(q)) return q.open.ref;
   if (isFill(q)) return fAns(q).join(" / ");
   if (isMatch(q)) return q.m.items.map((it,k) => it+" → "+q.m.opts[q.a[k]]).join("; ");
   if (isMulti(q)) return q.a.map(i => q.o[i]).join("; ");
@@ -352,7 +363,7 @@ function init(){
   const fav = document.createElement("link"); fav.rel = "icon";
   fav.href = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="${SUBJ.theme.accent}"/><text x="50" y="66" font-size="${SUBJ.icon.length>2&&!/\p{Emoji}/u.test(SUBJ.icon)?34:52}" text-anchor="middle" font-family="monospace" font-weight="700" fill="${SUBJ.theme["accent-text"]}">${SUBJ.icon.replace(/</g,"&lt;")}</text></svg>`);
   document.head.appendChild(fav);
-  QUESTIONS.forEach(shuffleQ);
+  QUESTIONS.forEach(q => { try { shuffleQ(q); } catch(e) { console.error("shuffle", e); } });
   const sel = $("#subj");
   sel.innerHTML = `<option value="">Інший предмет</option>` + SUBJECTS.filter(x => x.id !== SUBJ.id).map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join("");
   sel.onchange = () => { if (sel.value){ location.hash = sel.value; location.reload(); } };
@@ -362,7 +373,7 @@ function init(){
   $("#subtitle").textContent = SITE.subtitle;
   render();
 }
-fetch(SUBJ.file).then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
+fetch(SUBJ.file, {cache:"no-store"}).then(r => r.ok ? r.json() : null).catch(() => null).then(d => {
   SITE = { title: SUBJ.name, subtitle: "Підготовка до сесії" };   // назва предмета за замовчуванням, а не першого предмета
   if (!d){ SITE.subtitle = "Питання ще не додані"; TOPICS = {}; QUESTIONS = []; NOTES = []; return; }
   if (d.site) SITE = d.site;
