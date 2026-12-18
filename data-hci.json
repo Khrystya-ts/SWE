@@ -1,1148 +1,2244 @@
 {
-"site": {
-"title": "Людино-машинна взаємодія",
-"subtitle": "Підготовка до сесії"
-},
-"topics": {
-"1": "Основи ЛМВ та інтерфейс",
-"2": "UI, UX та Usability",
-"3": "Елементи інтерфейсу",
-"4": "Розробка інтерфейсу та ергономіка"
-},
-"questions": [
-{
-"t": 2,
-"l": 1,
-"q": "В чому допомагає візуальна Ієрархія?",
-"o": [
-"Допомагає глядачу сканувати інформацію у потрібній послідовності",
-"Ясність, виразність, відповідність, послідовність, естетика, продуктивність",
-"Засіб зручної взаємодії користувача з інформаційною системою",
-"Спрощення і полегшення керуваня певним об'єктом або машиною"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Де розміщений Footer?",
-"o": [
-"У нижній частині сайту",
-"У верхній частині сайту",
-"У бічній панелі",
-"У центрі сторінки"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Елемент інтерфейсу користувача Data Picker:",
-"o": [
-"Вибір дати",
-"Опція вибору з поданого списку",
-"Поле для вводу",
-"Порядкова нумерація сторінок"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Елемент інтерфейсу користувача Dropdowns:",
-"o": [
-"Опція вибору з поданого списку",
-"Дозволяє включити, або виключити запропоновану функцію",
-"Вибір дати",
-"Дозволяє вибрати тільки одну з позицій"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Елемент інтерфейсу користувача Input:",
-"o": [
-"Поле для вводу",
-"Вибір дати",
-"Опція вибору з поданого списку",
-"Дозволяє зробити множинний вибір з декількох варіантів"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Елемент інтерфейсу користувача Preloader:",
-"o": [
-"Індикатор завантаження сторінки",
-"Дозволяє зробити множинний вибір з декількох варіантів",
-"Опція вибору з поданого списку",
-"Дозволяє вибрати тільки одну з позицій"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Елемент інтерфейсу користувача Radio buttons (радіокнопка):",
-"o": [
-"Дозволяє вибрати тільки одну з позицій",
-"Опція вибору з поданого списку",
-"Порядкова нумерація сторінок",
-"Дозволяє зробити множинний вибір з декількох варіантів"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Елемент інтерфейсу користувача Slider:",
-"o": [
-"Смуга прокрутки",
-"Вибір дати",
-"Опція вибору з поданого списку",
-"Індикатор завантаження сторінки"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Елемент інтерфейсу користувача Switches:",
-"o": [
-"Дозволяє включити, або виключити запропоновану функцію",
-"Віджет, елемент графічного інтерфейсу користувача, що відображається при наведенні курсора миші на пункт меню або інший елемент без натискання кнопки",
-"Вибір дати",
-"Дозволяє зробити множинний вибір з декількох варіантів"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Елемент інтерфейсу користувача Checkbox (чекбокс):",
-"o": [
-"Дозволяє зробити множинний вибір з декількох варіантів",
-"Вибір дати",
-"Індикатор завантаження сторінки",
-"Віджет, елемент графічного інтерфейсу користувача, що відображається при наведенні курсора миші на пункт меню або інший елемент без натискання кнопки"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Елемент інтерфейсу користувача Список - це:",
-"o": [
-"Частина інтерфейсу,що відображається у вигляді списку елементів, що прокручується",
-"Порядкова нумерація сторінок",
-"Поле для вводу",
-"Дозволяє вибрати тільки одну з позицій"
-],
-"a": 0
-},
-{
-"t": 4,
-"l": 1,
-"q": "З чого починається розробка користувацького інтерфейсу?",
-"o": [
-"З розробки ТЗ",
-"З тестування",
-"З програмування",
-"З вибору кольорів"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "З яких елементів складається інтерфейс користувача?",
-"o": [
-"Елементи управління системою, навігація між блоками системи, набір завдань користувача",
-"Каркас, інфраструктура програмних рішень, що полегшує розробку складних систем",
-"Знання правил UX (user experience), інтерфейси, інтуїтивно зрозумілі для користувачів",
-"Елемент управління, вся взаємодія користувача з яким обмежується однією дією – натисненням"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Каскадність в меню використовують для:",
-"o": [
-"Зміни глибини меню",
-"Зміни кольору меню",
-"Закриття всіх вкладок",
-"Збільшення розміру шрифту"
-],
-"a": 0
-},
-{
-"t": 2,
-"l": 1,
-"q": "На що спрямований Usability?",
-"o": [
-"На створення продукту, зручного для користувача",
-"Підказки, довідка, повідомлення про помилки",
-"Вивчення досвіду користувача та поведінки",
-"користувач не задає команду, а обирає необхідну опцію"
-],
-"a": 0
-},
-{
-"t": 2,
-"l": 1,
-"q": "Основні елементи UI:",
-"o": [
-"Кольори, іконки, типографія, навігація, кнопки, стиль, анімація, меню",
-"Ясність, виразність, відповідність, послідовність, естетика, продуктивність",
-"Послідовність сприйняття інформації від найважливішого до менш важливого",
-"Засіб зручної взаємодії користувача з інформаційною системою"
-],
-"a": 0
-},
-{
-"t": 2,
-"l": 1,
-"q": "Основні об'єкти дослідження UX:",
-"o": [
-"Враження, емоції та користь отримані від взаємодії з продуктом",
-"Кольори, іконки, типографія, навігація, кнопки, стиль, анімація, меню",
-"Спрощення і полегшення керуваня певним об'єктом або машиною",
-"Допомагає глядачу сканувати інформацію у потрібній послідовності"
-],
-"a": 0
-},
-{
-"t": 2,
-"l": 1,
-"q": "Основні принципи UX:",
-"o": [
-"Швидкість розуміння структури та призначення, користь користування, логіка, ясність, довіра, впізнаність",
-"Це сукупність засобів, методів і правил взаємодії (управління і контролю) між елементами системи",
-"Елемент управління, вся взаємодія користувача з яким обмежується однією дією – натисненням",
-"Займається дослідженням і проектуванням систем «людина - машина», наприклад інтерфейси програмних продуктів"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Основною перевагою використання меню є те, що:",
-"o": [
-"користувач не задає команду, а обирає необхідну опцію",
-"Спрощення і полегшення керуваня певним об'єктом або машиною",
-"Допомагає глядачу сканувати інформацію у потрібній послідовності",
-"Враження, емоції та користь отримані від взаємодії з продуктом"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Стан кнопки Active?",
-"o": [
-"При натисканні",
-"Початковий стан",
-"Недоступність позиції",
-"При наведенні"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Стан кнопки Default?",
-"o": [
-"Початковий стан",
-"При натисканні",
-"Недоступність позиції",
-"При наведенні"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Стан кнопки Disabled?",
-"o": [
-"Недоступність позиції",
-"При натисканні",
-"Початковий стан",
-"При наведенні"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Стан кнопки Hover?",
-"o": [
-"При наведенні",
-"При натисканні",
-"Початковий стан",
-"Недоступність позиції"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Чим інтерфейс характеризується?",
-"o": [
-"Ясність, виразність, відповідність, послідовність, естетика, продуктивність",
-"Допомагає глядачу сканувати інформацію у потрібній послідовності",
-"Враження, емоції та користь отримані від взаємодії з продуктом",
-"Кольори, іконки, типографія, навігація, кнопки, стиль, анімація, меню"
-],
-"a": 0
-},
-{
-"t": 4,
-"l": 1,
-"q": "Що є Прототипом?",
-"o": [
-"Макет продукту, створюється з метою перевірки придатності пропонованих для застосування концепцій, архітектурних чи технологічних рішень",
-"Підтвердити, що ви реальна людина чи компанія, подавати інформацію чесно та точно, підтвердити репутацію відгуками, посиланнями на виконані роботи, портфоліо",
-"Надійний хостинг-провайдер, стежити за посиланнями на сайті, щоб всі працювали, адаптивність під різні мобільні пристрої",
-"Методи і засоби, які забезпечують взаєможію між користувачем (оператором) і системою, надають можливість керувати системою і контролювати її роботу"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Що з переліченого належить до елементів управління інтерфейсу?",
-"o": [
-"Кнопки, графічні елементи, вказівки меню",
-"Зручність та простота в використанні",
-"Потік інформації, який виникає в машині",
-"Вивчення досвіду користувача та поведінки"
-],
-"a": 0
-},
-{
-"t": 2,
-"l": 1,
-"q": "Що називається візуальною Ієрархією?",
-"o": [
-"Послідовність сприйняття інформації від найважливішого до менш важливого",
-"Каркас, інфраструктура програмних рішень, що полегшує розробку складних систем",
-"Засіб зручної взаємодії користувача з інформаційною системою",
-"Ясність, виразність, відповідність, послідовність, естетика, продуктивність"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Що називається величиною, яка визначає кількість пікселів на одиницю площі, або одиницю довжини?",
-"o": [
-"Роздільна здатність",
-"Глибина кольору",
-"Розмір файлу",
-"Яскравість екрана"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Що називається Свайпом?",
-"o": [
-"Перегляд елементів блоку веб сторінки зліва – направо",
-"Гортання веб сторінки зверху – вниз",
-"Збільшення зображення фрагмента сторінки",
-"Перехід на головну сторінку сайту"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Що називається Скролінгом?",
-"o": [
-"Гортання веб сторінки зверху – вниз",
-"Перегляд елементів блоку веб сторінки зліва – направо",
-"Закриття вікна браузера",
-"Оновлення сторінки"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Що не належить до користувацького інтерфейсу?",
-"o": [
-"Процесор",
-"Кнопки",
-"Меню",
-"Іконки"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Що таке Footer?",
-"o": [
-"Нижня частина сайту, яка, як правило, включає в себе контактні дані, правила використання та посилання на соцмережі",
-"Верхня частина сайту, яка, як правило, включає в себе назву, логотип та панель навігації",
-"Бічна панель із рекламою",
-"Основний текстовий вміст сторінки"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Що таке Header?",
-"o": [
-"Верхня частина сайту, яка, як правило, включає в себе назву, логотип та панель навігації",
-"Нижня частина сайту, яка, як правило, включає в себе контактні дані, правила використання та посилання на соцмережі",
-"Бічна панель із рекламою",
-"Основний текстовий вміст сторінки"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Що таке Sandwich menu?",
-"o": [
-"Згорнуте в одну іконку меню. При натисканні на цю іконку меню розгортається, це особливо актуально для мобільних версій сайтів",
-"Надійний хостинг-провайдер, стежити за посиланнями на сайті, щоб всі працювали, адаптивність під різні мобільні пристрої",
-"Створення й експлуатація складних машинних систем досліджуються ергономікою з метою оптимального розподілу функцій між людиною й машиною",
-"Перевірка HTML-коду сайту на помилки і його відповідність стандартам, які визначені Консорціумом Всесвітньої павутини"
-],
-"a": 0
-},
-{
-"t": 2,
-"l": 1,
-"q": "Що таке UI?",
-"o": [
-"Оформлення інтерфейсу",
-"З розробки ТЗ",
-"Зміни глибини меню",
-"Windows, Mac OS"
-],
-"a": 0
-},
-{
-"t": 2,
-"l": 1,
-"q": "Що таке Usability?",
-"o": [
-"Зручність та простота в використанні",
-"Підказки, довідка, повідомлення про помилки",
-"Потік інформації, який виникає в машині",
-"Умови і цілі, орієнтовані на користувача"
-],
-"a": 0
-},
-{
-"t": 2,
-"l": 1,
-"q": "Що таке UX?",
-"o": [
-"Вивчення досвіду користувача та поведінки",
-"Кнопки, графічні елементи, вказівки меню",
-"Інтерфейс користувача операційної системи",
-"Підказки, довідка, повідомлення про помилки"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Що таке інтерфейс користувача?",
-"o": [
-"Засіб зручної взаємодії користувача з інформаційною системою",
-"Макроергономіка, Мідіергономіка, Мікроергономіка",
-"Допомагає глядачу сканувати інформацію у потрібній послідовності",
-"користувач не задає команду, а обирає необхідну опцію"
-],
-"a": 0
-},
-{
-"t": 4,
-"l": 1,
-"q": "Що таке верстка?",
-"o": [
-"Розміщення текстового та ілюстративного матеріалу на сторінках чи полосах друкованого або електронного видання, що відповідає певним технічним і естетичним вимогам та критеріям, за спеціальними правилами та вказівками замовника",
-"Міждисциплінарна наука, що комплексно вивчає проблеми взаємодії людини й техніки в конкретних умовах трудової діяльності з метою оптимізації умов організації праці",
-"Підтвердити, що ви реальна людина чи компанія, подавати інформацію чесно та точно, підтвердити репутацію відгуками, посиланнями на виконані роботи, портфоліо",
-"Створення й експлуатація складних машинних систем досліджуються ергономікою з метою оптимального розподілу функцій між людиною й машиною"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Що таке вихідний потік?",
-"o": [
-"Потік інформації, який виникає в машині",
-"Кнопки, графічні елементи, вказівки меню",
-"Зручність та простота в використанні",
-"Підказки, довідка, повідомлення про помилки"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Що таке вхідний потік?",
-"o": [
-"Потік інформації, який починається в області завдань, коли користувач має кілька завдань, які вимагають використання комп'ютера",
-"Нижня частина сайту, яка, як правило, включає в себе контактні дані, правила використання та посилання на соцмережі",
-"Макет продукту, створюється з метою перевірки придатності пропонованих для застосування концепцій, архітектурних чи технологічних рішень",
-"Займається дослідженням і проектуванням систем «людина - машина», наприклад інтерфейси програмних продуктів"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Що таке зворотній зв'язок?",
-"o": [
-"Вузли взаємодії, що проходять через інтерфейс, оцінюються, модеруються та підтверджуються",
-"Вивчення, планування, розробка взаємодії між людьми (користувачами) і комп'ютерами",
-"Знання правил UX (user experience), інтерфейси, інтуїтивно зрозумілі для користувачів",
-"Доступність, зрозумілість, інтуїтивно зрозумілий дизайн, достовірність, відповідність"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Що таке Кнопка?",
-"o": [
-"Елемент управління, вся взаємодія користувача з яким обмежується однією дією – натисненням",
-"Каркас, інфраструктура програмних рішень, що полегшує розробку складних систем",
-"Вузли взаємодії, що проходять через інтерфейс, оцінюються, модеруються та підтверджуються",
-"Вивчення, планування, розробка взаємодії між людьми (користувачами) і комп'ютерами"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Що таке людино-машинна взаємодія?",
-"o": [
-"Методи і засоби, які забезпечують взаєможію між користувачем (оператором) і системою, надають можливість керувати системою і контролювати її роботу",
-"Потік інформації, який починається в області завдань, коли користувач має кілька завдань, які вимагають використання комп'ютера",
-"Міждисциплінарна наука, що комплексно вивчає проблеми взаємодії людини й техніки в конкретних умовах трудової діяльності з метою оптимізації умов організації праці",
-"Згорнуте в одну іконку меню. При натисканні на цю іконку меню розгортається, це особливо актуально для мобільних версій сайтів"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Як називається, набір правил, засобів, які забезпечують обмін повідомленнями між користувачем і комп'ютером?",
-"o": [
-"Інтерфейс користувача операційної системи",
-"Кнопки, графічні елементи, вказівки меню",
-"Вивчення досвіду користувача та поведінки",
-"Проектування, реалізація і тестування"
-],
-"a": 0
-},
-{
-"t": 2,
-"l": 1,
-"q": "Як розшифровується абревіатура UI?",
-"o": [
-"User Interface",
-"User Interaction",
-"Unified Integration",
-"Universal Interface Unit"
-],
-"a": 0
-},
-{
-"t": 2,
-"l": 1,
-"q": "Як розшифровується абревіатура UX?",
-"o": [
-"User Experience",
-"User Extension",
-"Universal Exchange",
-"User Expression"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Які є види підтримки користувача?",
-"o": [
-"Підказки, довідка, повідомлення про помилки",
-"Реклама, банери, спливаючі вікна",
-"Лише повідомлення про помилки",
-"Анімація, звук, вібрація"
-],
-"a": 0
-},
-{
-"t": 4,
-"l": 1,
-"q": "Які етапи виділяють в розробці користувацького інтерфейсу?",
-"o": [
-"Проектування, реалізація і тестування",
-"Реклама, продаж і підтримка",
-"Тестування, реклама й ліцензування",
-"Створення логотипу, друк і доставка"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Які найбільш поширені операційні системи для комп'ютерів та ноутбуків?",
-"o": [
-"Windows, Mac OS",
-"Android, iOS",
-"Symbian, BlackBerry OS",
-"Tizen, KaiOS"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Які найбільш поширені операційні системи для мобільних телефонів і планшетів?",
-"o": [
-"Android, iOS",
-"Windows, Mac OS",
-"MS-DOS, Unix",
-"Windows, Linux"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Яка ключова характеристика інтерфейсу?",
-"o": [
-"Продуктивність",
-"Естетика",
-"Ясність",
-"Відповідність"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Яка мета створення інтерфейсу користувача?",
-"o": [
-"Спрощення і полегшення керуваня певним об'єктом або машиною",
-"Кольори, іконки, типографія, навігація, кнопки, стиль, анімація, меню",
-"Макроергономіка, Мідіергономіка, Мікроергономіка",
-"Послідовність сприйняття інформації від найважливішого до менш важливого"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Яка область завдань людино-комп'ютерної взаємодії?",
-"o": [
-"Умови і цілі, орієнтовані на користувача",
-"Гортання веб сторінки зверху – вниз",
-"Потік інформації, який виникає в машині",
-"Проектування, реалізація і тестування"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Яка опція, дозволяє побачити збільшене зображення фрагмента сторінки або зменшений вид однієї або декількох сторінок відразу?",
-"o": [
-"Масштаб",
-"Скролінг",
-"Свайп",
-"Фільтр"
-],
-"a": 0
-},
-{
-"t": 4,
-"l": 1,
-"q": "Яке визначення терміну Framework?",
-"o": [
-"Каркас, інфраструктура програмних рішень, що полегшує розробку складних систем",
-"Кольори, іконки, типографія, навігація, кнопки, стиль, анімація, меню",
-"Елементи управління системою, навігація між блоками системи, набір завдань користувача",
-"Послідовність сприйняття інформації від найважливішого до менш важливого"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Який з фізичних каналів найкраще передає інформацію про об'єкт?",
-"o": [
-"Зоровий канал",
-"Слуховий канал",
-"Нюховий канал",
-"Смаковий канал"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Ярлик якого елементу інтерфейсу зображено на рисунку?",
-"o": [
-"Checkbox",
-"Radio buttons",
-"Preloader",
-"Slider"
-],
-"a": 0,
-"img": "data:image/png;base64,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"
-},
-{
-"t": 3,
-"l": 1,
-"q": "Ярлик якого елементу інтерфейсу зображено на рисунку?",
-"o": [
-"Radio buttons",
-"Data Picker",
-"Switches",
-"Checkbox"
-],
-"a": 0,
-"img": "data:image/png;base64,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"
-},
-{
-"t": 3,
-"l": 1,
-"q": "Ярлик якого елементу інтерфейсу зображено на рисунку?",
-"o": [
-"Data Picker",
-"Preloader",
-"Checkbox",
-"Radio buttons"
-],
-"a": 0,
-"img": "data:image/png;base64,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"
-},
-{
-"t": 3,
-"l": 1,
-"q": "Ярлик якого елементу інтерфейсу зображено на рисунку?",
-"o": [
-"Slider",
-"Input",
-"Data Picker",
-"Radio buttons"
-],
-"a": 0,
-"img": "data:image/png;base64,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"
-},
-{
-"t": 3,
-"l": 1,
-"q": "Ярлик якого елементу інтерфейсу зображено на рисунку?",
-"o": [
-"Preloader",
-"Dropdowns",
-"Radio buttons",
-"Slider"
-],
-"a": 0,
-"img": "data:image/png;base64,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"
-},
-{
-"t": 1,
-"l": 1,
-"q": "Чим являється людино-комп'ютерна взаємодія?",
-"o": [
-"Вивчення, планування, розробка взаємодії між людьми (користувачами) і комп'ютерами",
-"Вузли взаємодії, що проходять через інтерфейс, оцінюються, модеруються та підтверджуються",
-"Елемент управління, вся взаємодія користувача з яким обмежується однією дією – натисненням",
-"Каркас, інфраструктура програмних рішень, що полегшує розробку складних систем"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 1,
-"q": "Що таке інтерфейс?",
-"o": [
-"Це сукупність засобів, методів і правил взаємодії (управління і контролю) між елементами системи",
-"Вузли взаємодії, що проходять через інтерфейс, оцінюються, модеруються та підтверджуються",
-"Вивчення, планування, розробка взаємодії між людьми (користувачами) і комп'ютерами",
-"Верхня частина сайту, яка, як правило, включає в себе назву, логотип та панель навігації"
-],
-"a": 0
-},
-{
-"t": 4,
-"l": 1,
-"q": "Що таке Wireframe?",
-"o": [
-"Каркас веб-сайту",
-"Фінальний дизайн сайту з усіма кольорами",
-"Список користувачів системи",
-"Програма для перевірки орфографії"
-],
-"a": 0
-},
-{
-"t": 4,
-"l": 1,
-"q": "Що таке Валідація?",
-"o": [
-"Перевірка HTML-коду сайту на помилки і його відповідність стандартам, які визначені Консорціумом Всесвітньої павутини",
-"Макет продукту, створюється з метою перевірки придатності пропонованих для застосування концепцій, архітектурних чи технологічних рішень",
-"Займається дослідженням і проектуванням систем «людина - машина», наприклад інтерфейси програмних продуктів",
-"Згорнуте в одну іконку меню. При натисканні на цю іконку меню розгортається, це особливо актуально для мобільних версій сайтів"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Елемент інтерфейсу користувача Pagination:",
-"o": [
-"Порядкова нумерація сторінок",
-"Поле для вводу",
-"Дозволяє включити, або виключити запропоновану функцію",
-"Дозволяє вибрати тільки одну з позицій"
-],
-"a": 0
-},
-{
-"t": 3,
-"l": 1,
-"q": "Елемент інтерфейсу користувача Tooltips:",
-"o": [
-"Віджет, елемент графічного інтерфейсу користувача, що відображається при наведенні курсора миші на пункт меню або інший елемент без натискання кнопки",
-"Дозволяє включити, або виключити запропоновану функцію",
-"Смуга прокрутки",
-"Порядкова нумерація сторінок"
-],
-"a": 0
-},
-{
-"t": 4,
-"l": 1,
-"q": "Що таке Ергономіка?",
-"o": [
-"Міждисциплінарна наука, що комплексно вивчає проблеми взаємодії людини й техніки в конкретних умовах трудової діяльності з метою оптимізації умов організації праці",
-"Дотримання принципу простоти, не відволікати відвідувачів від основної дії, дотримання принципу «не заставляйте мене думати», супровід користувача, швидкий доступ до контактної інформації",
-"Визначити, хто є користувачами (цільова аудиторія), зрозуміти їхні цілі при відвідуванні сайту, підготувати якісний контент, який відповідає на всі запитання користувачів",
-"Підтвердити, що ви реальна людина чи компанія, подавати інформацію чесно та точно, підтвердити репутацію відгуками, посиланнями на виконані роботи, портфоліо"
-],
-"a": 0
-},
-{
-"t": 4,
-"l": 1,
-"q": "На які три види поділяється сучасна Ергономіка?",
-"o": [
-"Макроергономіка, Мідіергономіка, Мікроергономіка",
-"Перегляд елементів блоку веб сторінки зліва – направо",
-"користувач не задає команду, а обирає необхідну опцію",
-"Кнопки, графічні елементи, вказівки меню"
-],
-"a": 0
-},
-{
-"t": 4,
-"l": 1,
-"q": "Що таке Мікроергономіка?",
-"o": [
-"Займається дослідженням і проектуванням систем «людина - машина», наприклад інтерфейси програмних продуктів",
-"Це сукупність засобів, методів і правил взаємодії (управління і контролю) між елементами системи",
-"Швидкість розуміння структури та призначення, користь користування, логіка, ясність, довіра, впізнаність",
-"Верхня частина сайту, яка, як правило, включає в себе назву, логотип та панель навігації"
-],
-"a": 0
-},
-{
-"t": 4,
-"l": 1,
-"q": "Які цілі Мікроергономіки?",
-"o": [
-"Створення й експлуатація складних машинних систем досліджуються ергономікою з метою оптимального розподілу функцій між людиною й машиною",
-"Згорнуте в одну іконку меню. При натисканні на цю іконку меню розгортається, це особливо актуально для мобільних версій сайтів",
-"Підтвердити, що ви реальна людина чи компанія, подавати інформацію чесно та точно, підтвердити репутацію відгуками, посиланнями на виконані роботи, портфоліо",
-"Нижня частина сайту, яка, як правило, включає в себе контактні дані, правила використання та посилання на соцмережі"
-],
-"a": 0
-},
-{
-"t": 2,
-"l": 1,
-"q": "Фундаментальні аспекти Usability?",
-"o": [
-"Доступність, зрозумілість, інтуїтивно зрозумілий дизайн, достовірність, відповідність",
-"Елементи управління системою, навігація між блоками системи, набір завдань користувача",
-"Верхня частина сайту, яка, як правило, включає в себе назву, логотип та панель навігації",
-"Вузли взаємодії, що проходять через інтерфейс, оцінюються, модеруються та підтверджуються"
-],
-"a": 0
-},
-{
-"t": 2,
-"l": 1,
-"q": "Основні принципи доступності Usability?",
-"o": [
-"Надійний хостинг-провайдер, стежити за посиланнями на сайті, щоб всі працювали, адаптивність під різні мобільні пристрої",
-"Швидкість розуміння структури та призначення, користь користування, логіка, ясність, довіра, впізнаність",
-"Займається дослідженням і проектуванням систем «людина - машина», наприклад інтерфейси програмних продуктів",
-"Макет продукту, створюється з метою перевірки придатності пропонованих для застосування концепцій, архітектурних чи технологічних рішень"
-],
-"a": 0
-},
-{
-"t": 2,
-"l": 1,
-"q": "Основні принципи зрозумілості Usability?",
-"o": [
-"Дотримання принципу простоти, не відволікати відвідувачів від основної дії, дотримання принципу «не заставляйте мене думати», супровід користувача, швидкий доступ до контактної інформації",
-"Потік інформації, який починається в області завдань, коли користувач має кілька завдань, які вимагають використання комп'ютера",
-"Розміщення текстового та ілюстративного матеріалу на сторінках чи полосах друкованого або електронного видання, що відповідає певним технічним і естетичним вимогам та критеріям, за спеціальними правилами та вказівками замовника",
-"Перевірка HTML-коду сайту на помилки і його відповідність стандартам, які визначені Консорціумом Всесвітньої павутини"
-],
-"a": 0
-},
-{
-"t": 2,
-"l": 1,
-"q": "Основні принципи інтуїтивності сприйняття Usability?",
-"o": [
-"Знання правил UX (user experience), інтерфейси, інтуїтивно зрозумілі для користувачів",
-"Елементи управління системою, навігація між блоками системи, набір завдань користувача",
-"Вузли взаємодії, що проходять через інтерфейс, оцінюються, модеруються та підтверджуються",
-"Каркас, інфраструктура програмних рішень, що полегшує розробку складних систем"
-],
-"a": 0
-},
-{
-"t": 2,
-"l": 1,
-"q": "Основні принципи достовірності Usability?",
-"o": [
-"Підтвердити, що ви реальна людина чи компанія, подавати інформацію чесно та точно, підтвердити репутацію відгуками, посиланнями на виконані роботи, портфоліо",
-"Перевірка HTML-коду сайту на помилки і його відповідність стандартам, які визначені Консорціумом Всесвітньої павутини",
-"Створення й експлуатація складних машинних систем досліджуються ергономікою з метою оптимального розподілу функцій між людиною й машиною",
-"Нижня частина сайту, яка, як правило, включає в себе контактні дані, правила використання та посилання на соцмережі"
-],
-"a": 0
-},
-{
-"t": 2,
-"l": 1,
-"q": "Основні принципи відповідності Usability?",
-"o": [
-"Визначити, хто є користувачами (цільова аудиторія), зрозуміти їхні цілі при відвідуванні сайту, підготувати якісний контент, який відповідає на всі запитання користувачів",
-"Перевірка HTML-коду сайту на помилки і його відповідність стандартам, які визначені Консорціумом Всесвітньої павутини",
-"Міждисциплінарна наука, що комплексно вивчає проблеми взаємодії людини й техніки в конкретних умовах трудової діяльності з метою оптимізації умов організації праці",
-"Створення й експлуатація складних машинних систем досліджуються ергономікою з метою оптимального розподілу функцій між людиною й машиною"
-],
-"a": 0
-},
-{
-"t": 1,
-"l": 2,
-"q": "Вкажіть види людських аналізаторів (в який спосіб людина сканує та аналізує інформацію) при роботі з машиною.",
-"o": [
-"Зоровий",
-"Слуховий",
-"Нюховий",
-"Смаковий",
-"Вестибулярний"
-],
-"a": [
-0,
-1
-]
-},
-{
-"t": 1,
-"l": 2,
-"q": "Для чого потрібний Прототип?",
-"o": [
-"Продати ідею клієнту під час презентації, затвердити концепцію",
-"Протестувати логіку і реалізацію, подачу",
-"Замінити готовий продукт на етапі експлуатації",
-"Розрахувати вартість обслуговування серверів",
-"Підвищити роздільну здатність екрана"
-],
-"a": [
-0,
-1
-]
-},
-{
-"t": 1,
-"l": 2,
-"q": "Елементи інтерфейсу",
-"o": [
-"Кнопки, іконки, попапи, таблиці, меню, ярлики",
-"Навігація, підказки, переключателі, прогрес бари",
-"Процесор, оперативна пам'ять, жорсткий диск",
-"Блок живлення, кулер, материнська плата"
-],
-"a": [
-0,
-1
-]
-},
-{
-"t": 2,
-"l": 2,
-"q": "Ключові обов'язки UI",
-"o": [
-"Розробка стилю, створення макетів, безпосередній дизайн сторінок",
-"Робота з кольорами, іконками, типографією, навігацією, меню, кнопками, вікнами, анімацією, сповіщеннями",
-"Дослідження аудиторії та проєктування користувацьких сценаріїв",
-"Налаштування серверного обладнання і баз даних"
-],
-"a": [
-0,
-1
-]
-},
-{
-"t": 2,
-"l": 2,
-"q": "Ключові обов'язки UX",
-"o": [
-"Дослідження досвіду користувача",
-"Дослідження аудиторії та продукту, проектування користувацьких сценаріїв",
-"Робота з кольорами, іконками, типографією, навігацією, анімацією",
-"Налаштування серверного обладнання і баз даних"
-],
-"a": [
-0,
-1
-]
-},
-{
-"t": 2,
-"l": 2,
-"q": "Які основні принципи Usability?",
-"o": [
-"Зручність використання",
-"Простота використання",
-"Висока тактова частота процесора",
-"Максимальна кількість кольорів на сторінці"
-],
-"a": [
-0,
-1
-]
-},
-{
-"t": 1,
-"l": 2,
-"q": "З чим пов'язана задоволеність користувача від взаємодії з програмою?",
-"o": [
-"Ясністю та чіткістю розуміння користувачем текстів і значення іконок",
-"Швидкістю навчання при роботі із програмою",
-"Наявністю засобів підтримки користувача",
-"Обсягом оперативної пам'яті комп'ютера",
-"Кількістю рядків програмного коду",
-"Вартістю ліцензії на програму"
-],
-"a": [
-0,
-1,
-2
-]
-},
-{
-"t": 1,
-"l": 2,
-"q": "Основні критерії оцінки інтерфейсів користувачем, що допомагає одержати його об'єктивну оцінку?",
-"o": [
-"Швидкість освоєння системи",
-"Збереження отриманих навичок по закінченню деякого часу",
-"Швидкість виконання завдання",
-"Кількість рядків програмного коду",
-"Вартість сервера",
-"Розмір файлу інсталятора"
-],
-"a": [
-0,
-1,
-2
-]
-},
-{
-"t": 2,
-"l": 2,
-"q": "Вставте пропущене слово англійською мовою. _____ - поняття в мікроергономіці, що позначає підсумковий рівень зручності предмета для використання в заявлених цілях.",
-"f": [
-"Usability"
-]
-},
-{
-"t": 2,
-"l": 2,
-"q": "Вставте пропущене. _____ - абревіатура User Experience (два символи великими англійськими літерами).",
-"f": [
-"UX"
-]
-},
-{
-"t": 2,
-"l": 2,
-"q": "Вставте пропущене. _____ - абревіатура User Interface (два символи великими англійськими літерами).",
-"f": [
-"UI"
-]
-},
-{
-"t": 3,
-"l": 2,
-"q": "Вставте пропущене. _____ - заклик до дії, впізнаваність і ясність, найпотрібніший елемент інтерфейсу, прямий зв'язок людини з сайтом/додатком.",
-"f": [
-"Кнопка"
-]
-},
-{
-"t": 4,
-"l": 2,
-"q": "Вставте пропущене. _____ - міждисциплінарна наука, що комплексно вивчає проблеми взаємодії людини й техніки в конкретних умовах трудової діяльності з метою оптимізації умов організації праці.",
-"f": [
-"Ергономіка"
-]
-},
-{
-"t": 4,
-"l": 2,
-"q": "Вставте пропущене. _____ - макет продукту, створюється з метою перевірки придатності пропонованих для застосування концепцій, архітектурних чи технологічних рішень.",
-"f": [
-"Прототип"
-]
-},
-{
-"t": 3,
-"l": 2,
-"q": "Вставте пропущене. _____ - структура діалогу, список можливих варіантів для введення, з якого необхідно вибрати ті, що потрібно.",
-"f": [
-"Меню"
-]
-},
-{
-"t": 1,
-"l": 2,
-"q": "Вставте пропущене. _____ - це сукупність засобів, методів і правил взаємодії (управління і контролю) між елементами системи.",
-"f": [
-"Інтерфейс"
-]
-}
-],
-"notes": []
+  "site": {
+    "title": "UX/UI-дизайн",
+    "subtitle": "Підготовка до сесії"
+  },
+  "topics": {
+    "1": "Дослідження користувачів",
+    "2": "Структура, прототипи та взаємодія",
+    "3": "Візуальний дизайн, доступність і дизайн-системи"
+  },
+  "questions": [
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Команда вивчає, як координатори знаходять вільну переговорну. Який запис у таблиці дослідження описує саме обхідний спосіб?",
+      "o": [
+        "\"У календарі не вказано, коли змінився статус\"",
+        "\"Нервую, коли клієнт уже чекає в коридорі\"",
+        "\"Коли календар не оновився, пишу колезі біля кімнати\"",
+        "\"Хочу знати, чи помістяться всі учасники\""
+      ],
+      "a": 2
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "У списку пропозицій назви, ціни й кнопки починаються в різних місцях у кожному рядку. Яка зміна полегшить сканування однорідних даних?",
+      "o": [
+        "Додати кожному рядку власний колір фону",
+        "Вирівняти однакові елементи за спільною сіткою",
+        "Підбирати відступ під довжину кожної окремої назви",
+        "Змінити порядок елементів у найдовших картках"
+      ],
+      "a": 1
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "На порталі підрядник шукає акти, які вже підписав. Яка назва пункту меню найточніше передбачає його вміст?",
+      "o": [
+        "Операційний центр",
+        "Підписані акти",
+        "Документи до підпису",
+        "Опрацювання даних"
+      ],
+      "a": 1
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "У таблиці проблем зафіксовано паузу перед підтвердженням. Дизайнер вважає, що клієнт боявся списання, але клієнт цього не казав. Де місце цьому поясненню?",
+      "o": [
+        "У графі статусу перевіреного виправлення",
+        "У графі підтвердженого наслідку для платежу",
+        "У графі дослівної цитати учасника",
+        "У графі можливої причини для подальшої перевірки"
+      ],
+      "a": 3
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Команда хоче з'ясувати, куди людина перейде з результатів пошуку і чи зможе повернутися до списку. Стиль уже погоджено. Що потрібно для такої перевірки?",
+      "o": [
+        "Описати вкладеність сторінок у каталозі",
+        "Надрукувати збільшений макет картки результату",
+        "З'єднати каркаси пошуку й деталей робочими переходами",
+        "Зібрати кольорові зразки двох станів посилання"
+      ],
+      "a": 2
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "У межах однієї панелі помаранчевий означає то попередження, то успішне завершення. Яке правило зробить сигнал передбачуваним?",
+      "o": [
+        "Використати колір заголовка поточного екрана для всіх статусів",
+        "Закріпити один зміст за кольором статусу й доповнити його текстом",
+        "Добирати колір статусу до ілюстрації в кожному розділі",
+        "Використовувати насиченіший відтінок для новішого повідомлення"
+      ],
+      "a": 1
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "Мобільна таблиця виїздів має вісім колонок. Диспетчер на телефоні звіряє час, адресу й статус одного виїзду. Яка адаптація збереже потрібні дані разом?",
+      "o": [
+        "Подати виїзди списком карток із трьома ключовими полями",
+        "Поворотом екрана відкривати повну настільну версію",
+        "Стиснути всі вісім колонок до ширини екрана",
+        "Показати перші дві колонки, а решту лишити поза екраном"
+      ],
+      "a": 0
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Редактор погоджується з більшістю AI-перекладу, але назву одного виробу треба уточнити. Яка можливість дасть йому точний контроль до публікації?",
+      "o": [
+        "Відредагувати конкретний фрагмент чернетки",
+        "Змінити заголовок сторінки з історією перекладів",
+        "Повторити генерацію всього перекладу",
+        "Оцінити переклад за загальною шкалою"
+      ],
+      "a": 0
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "У нотатках трьох різних лікарів є одна послідовність: вони відкривали старе направлення, щоб скопіювати назву обстеження. Як коректно зафіксувати знахідку?",
+      "o": [
+        "Створення шаблонів уже довело свою ефективність",
+        "У кількох учасників повторився один спосіб заповнення направлення",
+        "Причина копіювання полягає в браку професійного досвіду",
+        "Лікарі клініки віддають перевагу старій версії інтерфейсу"
+      ],
+      "a": 1
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Для панелі сповіщень потрібно перевірити, чи розрізняються звичайний і терміновий записи за остаточних кольорів, розмірів і насиченості. Що показати учасникам?",
+      "o": [
+        "Чорно-білий каркас із правильним порядком записів",
+        "Схему переходів між двома видами сповіщень",
+        "Деталізований макет зі справжніми стилями обох записів",
+        "Текстовий перелік правил надсилання сповіщень"
+      ],
+      "a": 2
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "Два елементи сьогодні сині, але один позначає головну дію, другий - інформаційне повідомлення. Їхні кольори мають змінюватися незалежно. Як задати правила?",
+      "o": [
+        "Назвати обидва кольори за номером першого екрана",
+        "Завести окремі токени за призначенням цих кольорів",
+        "Надати всім екземплярам одне локальне значення заливки",
+        "Прив'язати обидва елементи до одного токена \"синій\""
+      ],
+      "a": 1
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Команда вивчає, як фрилансери вперше виставляють рахунок іноземному замовнику. Кого запросити насамперед?",
+      "o": [
+        "Розробників, які створили форму виставлення рахунку",
+        "Бухгалтерів, які щодня перевіряють сотні готових рахунків",
+        "Підприємців, які лише планують найняти фрилансера",
+        "Фрилансерів, які нещодавно вперше виставляли такий рахунок"
+      ],
+      "a": 3
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Менеджер починає кожну зміну з черги непогоджених заявок. Вона захована в четвертому рівні меню. Яка зміна безпосередньо скоротить цей маршрут?",
+      "o": [
+        "Збільшити кількість рядків на сторінці черги",
+        "Дати змогу сортувати список уже погоджених заявок",
+        "Вивести перехід до черги на стартовий екран менеджера",
+        "Додати дату створення в деталі кожної заявки"
+      ],
+      "a": 2
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Форма відхилила дату закінчення, бо вона раніша за початок. Який текст дає користувачу конкретний спосіб виправлення?",
+      "o": [
+        "\"Не вдалося перевірити параметри періоду\"",
+        "\"Оберіть дату закінчення не раніше за дату початку\"",
+        "\"Збереження недоступне. Спробуйте пізніше\"",
+        "\"Оновіть сторінку та надішліть форму ще раз\""
+      ],
+      "a": 1
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Команда має схему переходів, але не розуміє, чому клієнт відкриває сервіс саме в дорозі. Який опис додасть потрібний контекст?",
+      "o": [
+        "\"Відкрити список рейсів, обрати потрібний і перейти до його деталей\"",
+        "\"Сторінка рейсу є дочірньою для розкладу\"",
+        "\"Пасажир їде на вокзал і хоче перевірити, з якої колії вирушає поїзд\"",
+        "\"Якщо номер рейсу відсутній, показати помилку пошуку\""
+      ],
+      "a": 2
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Квитанцію можна зберегти лише з номером із восьми цифр. Нові касири дізнаються про це після відправлення. Яка зміна допоможе правильно заповнити поле з першої спроби?",
+      "o": [
+        "Дозволити відкрити відхилену квитанцію з журналу",
+        "Показати зразок восьмизначного номера біля поля",
+        "Надіслати касиру звіт про невдалі спроби",
+        "Зробити текст серверної помилки докладнішим"
+      ],
+      "a": 1
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Архівування приховує лист зі списку. Користувач зрозумів, що обрав сусідній лист, одразу після натискання. Яка відповідь системи дасть йому найкоротший шлях назад?",
+      "o": [
+        "Показати \"Лист архівовано\" з дією \"Скасувати\"",
+        "Повідомити, скільки листів залишилося",
+        "Відкрити інструкцію з пошуку в архіві",
+        "Підсвітити наступний лист у вхідних"
+      ],
+      "a": 0
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Сервіс об'єднав два кабінети. Щоб спроєктувати меню, треба з'ясувати, які матеріали дублюються і які дії доступні в кожному. З чого почати?",
+      "o": [
+        "Скласти перелік типів контенту й дій обох кабінетів",
+        "Намалювати іконки для майбутніх розділів",
+        "Підрахувати переходи в одному типовому замовленні",
+        "Вибрати шаблон головної сторінки"
+      ],
+      "a": 0
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Покупці зупиняють оформлення на екрані суми. На інтерв'ю вони пояснюють, що не розуміють походження доданого збору. Який висновок враховує обидва джерела?",
+      "o": [
+        "Непояснений збір викликає сумнів і затримує оформлення",
+        "Покупці хочуть отримати знижку на наступне замовлення",
+        "Перенесення оплати на інший екран усуне відмови",
+        "Поле для промокоду розташоване надто низько"
+      ],
+      "a": 0
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "У схемі оренди є вибір іншого часу, якщо бажаний уже зайнято. У каркасах показано тільки перелік слотів і квиток успішної броні. Який каркас додати?",
+      "o": [
+        "Головну сторінку з описом переваг оренди",
+        "Новий вигляд списку слотів після успішної оплати",
+        "Екран вибору доступного часу замість зайнятого",
+        "Повторний екран квитка з повною назвою орендаря"
+      ],
+      "a": 2
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Сервіс пропонує згенерований опис товару. Частину характеристик модель може переплутати. Який статус відповідає реальній надійності результату?",
+      "o": [
+        "\"Чернетка. Звірте властивості товару\"",
+        "\"Опис затверджено за результатом генерації\"",
+        "\"Публікацію погоджено від імені автора\"",
+        "\"Дані перевірено автоматичним редактором\""
+      ],
+      "a": 0
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "Поле вже містить збережене прізвище, фокус в іншому місці, перевірка ще не запускалася. Який стан описує наявність значення?",
+      "o": [
+        "Error",
+        "Focus",
+        "Filled",
+        "Success"
+      ],
+      "a": 2
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "Працівник переходить між посиланнями клавішею Tab. Порядок правильний, але поточного посилання не видно до активації. Що виправити?",
+      "o": [
+        "Послідовність пунктів у sitemap порталу",
+        "Відображення hover при наведенні вказівника",
+        "Текст підтвердження після переходу",
+        "Видиму позначку фокусу на поточному посиланні"
+      ],
+      "a": 3
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "У каталозі компонентів є зображення двох кнопок. Розробники не знають, у яких випадках ставити secondary. Чого бракує в документації?",
+      "o": [
+        "Правила вибору ролі кнопки на прикладі сценарію",
+        "Списку екранів, відсортованого за датою створення",
+        "Збільшеного зображення контуру кнопки",
+        "Історії всіх перейменувань файлу бібліотеки"
+      ],
+      "a": 0
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "У двох версіях кабінету всі оператори успішно знайшли рахунок без помилок. Яке вимірювання покаже, де на цю саму задачу витрачають менше зусиль?",
+      "o": [
+        "Частка операторів, які знайшли рахунок",
+        "Оцінка довіри до точності суми",
+        "Кількість рахунків у базі на початок зміни",
+        "Час від отримання номера до відкриття рахунку"
+      ],
+      "a": 3
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Сервіс дає змогу підключити платну опцію в кабінеті. Відключення там навмисно замінили чотирма пропозиціями знижки та вимогою телефонувати. Що в цьому рішенні свідчить про dark pattern?",
+      "o": [
+        "Наявність окремої ціни на додаткову опцію",
+        "Штучно ускладнений шлях відмови від опції",
+        "Відображення знижки у власному кабінеті",
+        "Можливість отримати консультацію телефоном"
+      ],
+      "a": 1
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "Два дозволи у профілі позначено крапками різних кольорів. У відтінках сірого користувач не визначає, який увімкнено. Що додати?",
+      "o": [
+        "Текст \"Увімкнено\" або \"Вимкнено\" поряд із дозволом",
+        "Збільшення обох крапок до однакового діаметра",
+        "Вибір іншої пари відтінків для тих самих крапок",
+        "Яскравішу палітру в налаштуваннях профілю"
+      ],
+      "a": 0
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Працівниця пропускає необов'язковий коментар і обов'язковий код відділення, бо вони виглядають однаково. Яке рішення допоможе до відправлення?",
+      "o": [
+        "Показати перелік помилок після збереження",
+        "Додати коментар до листа про відхилення",
+        "Збільшити час показу підсумкового попередження",
+        "Позначити обов'язковий код у підписі поля"
+      ],
+      "a": 3
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "На інтерв'ю бухгалтер каже, що звіряти виписки \"незручно\". Яке уточнення дасть перевірний опис бар'єра?",
+      "o": [
+        "\"Це через те, що таблиця занадто широка?\"",
+        "\"Як би ви оцінили нашу ідею спростити таблицю?\"",
+        "\"Який із запропонованих нами макетів вам ближчий?\"",
+        "\"На якому кроці останньої звірки виникла складність?\""
+      ],
+      "a": 3
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Треба перевірити, чи новий клієнт сам знайде зміну часу доставки. Яку інструкцію дати учаснику?",
+      "o": [
+        "\"Вас не буде вдома о 12-й. Перенесіть доставку на вечір\"",
+        "\"Поясніть, навіщо сервісу потрібен календар доставок\"",
+        "\"Відкрийте замовлення й натисніть \"Змінити час\"\"",
+        "\"Оцініть, чи вдало розміщено кнопку зміни часу\""
+      ],
+      "a": 0
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Під час завантаження додатка до заявки мережа зникла. Решта полів уже збережена. Якого переходу бракує після відновлення зв'язку?",
+      "o": [
+        "Перейти до підтвердження прийняття файла",
+        "Повторити завантаження файла в поточній заявці",
+        "Відкрити порожню форму нової заявки",
+        "Повернутися до вибору типу облікового запису"
+      ],
+      "a": 1
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "У кабінеті платника дія \"Ініціювати реверс\" відкриває запит на повернення коштів. Яка назва найточніше передасть наслідок клієнтові?",
+      "o": [
+        "Подати запит на повернення коштів",
+        "Скасувати останній запит",
+        "Отримати кошти на картку",
+        "Переглянути історію платежу"
+      ],
+      "a": 0
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "У каталозі є товари, але запит із фільтром не дав збігів. Який екран відповідає саме цій ситуації?",
+      "o": [
+        "\"Не вдалося з'єднатися із сервером\" із повторною спробою",
+        "\"У каталозі поки немає товарів\" із переходом до створення",
+        "\"Товари завантажуються\" з індикатором очікування",
+        "\"За цим запитом нічого не знайдено\" з можливістю змінити фільтр"
+      ],
+      "a": 3
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Команда не встигає реалізувати анімацію збереження. Яке уточнення в UX-handoff допоможе вибрати заміну без втрати задуму?",
+      "o": [
+        "Вказати дату, коли команда погодила початковий макет",
+        "Указати, що статус обов'язковий, а ефект можна замінити",
+        "Додати ще один статичний кадр із кінцем анімації",
+        "Записати лише назву ефекту з початкової презентації"
+      ],
+      "a": 1
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "Базову кнопку у Figma назвали \"Зелена 3\". Після зміни теми вона стала фіолетовою, її функція лишилася основною. Яка назва залишиться змістовною?",
+      "o": [
+        "Button / Violet",
+        "Button / New",
+        "Button / Screen 3",
+        "Button / Primary"
+      ],
+      "a": 3
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "У плані продукту для майстрів записано \"додати геолокацію\". Яке уточнення виявляє потребу, що могла породити цю пропозицію?",
+      "o": [
+        "Якого кольору має бути позначка майстра на карті?",
+        "Який масштаб карти показати при першому відкритті?",
+        "Яку складність майстер має під час пошуку місця виклику?",
+        "Де в налаштуваннях розмістити перемикач геолокації?"
+      ],
+      "a": 2
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "Оператор підтвердив експорт. Запит прийнято, файл ще формується. Який стан кнопки найточніше передає перебіг цієї операції?",
+      "o": [
+        "Default",
+        "Hover",
+        "Pressed",
+        "Loading"
+      ],
+      "a": 3
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "За тиждень команда може дослідити лише перше повернення товару новими покупцями. Яке питання відповідає цим межам?",
+      "o": [
+        "Чому досвідчені продавці обирають інші майданчики?",
+        "Що клієнти очікують від магазинів у майбутньому?",
+        "Який дизайн найбільше подобається команді магазину?",
+        "Як новий покупець знаходить умови повернення своєї покупки?"
+      ],
+      "a": 3
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "AI-функція пропонує передати до моделі приватні нотатки зустрічі. Автор ще не погодив передачу. Що має відбутися перед надсиланням?",
+      "o": [
+        "Дати змогу відредагувати підсумок після генерації",
+        "Показати список переданих нотаток після отримання відповіді",
+        "Надіслати автору посилання на результат обробки",
+        "Пояснити, які дані передаються і навіщо, та отримати згоду"
+      ],
+      "a": 3
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "При редагуванні двох схожих номерів бухгалтер бачить значення, але назви полів зникли після введення. Що допоможе розрізняти номери?",
+      "o": [
+        "Збільшити контраст placeholder у порожньому полі",
+        "Позначити обидва номери однаковою іконкою",
+        "Очищати поле під час повторного відкриття",
+        "Залишити видимий label біля кожного заповненого поля"
+      ],
+      "a": 3
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "На останньому екрані покупець боїться, що кнопка \"Далі\" одразу спише кошти. Насправді вона лише відкриває перегляд замовлення. Який напис точний?",
+      "o": [
+        "Переглянути замовлення",
+        "Сплатити за замовлення",
+        "Підтвердити покупку",
+        "Зберегти як чернетку"
+      ],
+      "a": 0
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "Кур'єр правильно розпізнає значки \"Дзвінок\" і \"Маршрут\", але в русі часто натискає сусідній. Що змінити насамперед?",
+      "o": [
+        "Посилити насиченість кольору обох значків",
+        "Замінити колір значків на колір заголовка",
+        "Збільшити ділянки натискання й відстань між ними",
+        "Показувати назву дії після її виконання"
+      ],
+      "a": 2
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Учасниця завмерла перед двома схожими діями. Як з'ясувати її очікування, зберігаючи самостійність вибору?",
+      "o": [
+        "\"Ви ж бачите, що права кнопка підтверджує вибір?\"",
+        "\"Подумайте, чому дизайнер поставив підтвердження праворуч\"",
+        "\"А якщо спочатку натиснути ліву кнопку?\"",
+        "\"Що, на вашу думку, станеться після кожної з цих дій?\""
+      ],
+      "a": 3
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Кілька кур'єрів розповіли, що перевіряють адресу в іншому застосунку. Який наступний крок дасть оцінку поширеності цієї поведінки серед кур'єрів сервісу?",
+      "o": [
+        "Детальніше розібрати один випадок разом із диспетчером",
+        "Зібрати побажання авторів двох перших звернень",
+        "Опитати вибірку кур'єрів про частоту такої перевірки",
+        "Попросити дизайнера повторити маршрут нового кур'єра"
+      ],
+      "a": 2
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Команда розглядає нагадування про завершення ліцензії. Яке запитання найкраще відкриє розмову про теперішню поведінку клієнта?",
+      "o": [
+        "\"Ви б скористалися зручним нагадуванням про ліцензію?\"",
+        "\"Наскільки корисною була б автоматична перевірка ліцензії?\"",
+        "\"Як ви востаннє дізналися, що ліцензію час поновити?\"",
+        "\"Вам більше підійдуть нагадування поштою чи в застосунку?\""
+      ],
+      "a": 2
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "За ширини 670 пікселів довгі назви в картках накладаються на ціну, хоча обидва тестові телефони вміщують короткі назви. За чим обрати місце зміни структури?",
+      "o": [
+        "За шириною, на якій реальний вміст перестає вміщуватися",
+        "За середньою шириною макетів із бібліотеки прикладів",
+        "За шириною екрана найновішої моделі телефона",
+        "За кількістю товарів, які бачить покупець"
+      ],
+      "a": 0
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "Після збільшення тексту в кабінеті номер відправлення обрізається через фіксовану висоту картки. Яке правило вирішує цю проблему?",
+      "o": [
+        "Зберігати висоту картки та зменшити міжрядковий інтервал",
+        "Дозволити перенесення рядків і зростання картки за вмістом",
+        "Зменшувати початковий шрифт для довших номерів",
+        "Ховати закінчення номера під трьома крапками"
+      ],
+      "a": 1
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Підприємиця після зміни зводить кілька оплат і хоче виявити розбіжності до закриття каси. Що тут є бажаним результатом у JTBD?",
+      "o": [
+        "Відкрити вкладку з назвою \"Зведення\"",
+        "Натиснути кнопку експорту касових даних",
+        "Вчасно виявити нестачу або надлишок у касі",
+        "Перейти на екран зі списком терміналів"
+      ],
+      "a": 2
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Після випробування ескізу команда зрозуміла, що покупці приймають резерв товару за оплату. Який крок відповідає людино-центричному процесу?",
+      "o": [
+        "Залишити вибір формулювання до рекламної кампанії",
+        "Уточнити наслідок резервування й повторити перевірку",
+        "Прийняти рішення за кількістю голосів дизайнерів",
+        "Передати ескіз у розробку на основі початкових вимог"
+      ],
+      "a": 1
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Форма з трьома адресами показує \"Неправильний індекс\" у верхній частині. Людина не знає, яку адресу виправити. Яка зміна потрібна?",
+      "o": [
+        "Пов'язати повідомлення з полем індексу конкретної адреси",
+        "Повторити той самий напис під усіма трьома адресами",
+        "Показувати помилку окремим діалогом без вказування адреси",
+        "Зберегти повідомлення нагорі й написати його великими літерами"
+      ],
+      "a": 0
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Генерація добірки триває хвилину. Після старту менеджер помітив, що вибрав неправильний проєкт. Яку дію дати йому під час очікування?",
+      "o": [
+        "Змінити шрифт готової добірки",
+        "Зупинити поточну генерацію",
+        "Надіслати добірку на погодження",
+        "Архівувати результат після публікації"
+      ],
+      "a": 1
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "У картку контакту пропонують вбудувати редактор тарифів, хоча менеджери змінюють тарифи окремо для всієї організації. Як визначити межу картки?",
+      "o": [
+        "Додати до картки вкладки всіх відділів компанії",
+        "Залишити в картці дані та дії, пов'язані з цим контактом",
+        "Повторити всі команди меню організації в кожній картці",
+        "Об'єднати профіль, тарифи та звіти в один великий компонент"
+      ],
+      "a": 1
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "На екранах видачі повторюються набори з назви товару, залишку та дії резервування. Поведінка набору в кожній черзі однакова. Що доцільно створити на основі базових елементів?",
+      "o": [
+        "Новий стан кнопки для кожного залишку",
+        "Картку товару з цими полями та дією",
+        "Окрему копію сторінки для кожного товару",
+        "Один дизайн-токен для всього екрана черги"
+      ],
+      "a": 1
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Назва вкладки змусила трьох учасників перевірити сусідній розділ. Усі самостійно повернулися і завершили завдання, ризику втрати даних не було. Яка оцінка найточніша?",
+      "o": [
+        "Бар'єр уповільнює сценарій і допускає самостійне відновлення",
+        "Бар'єр унеможливлює завершення головної задачі",
+        "Це косметична деталь без впливу на виконання",
+        "Учасники продемонстрували потребу в окремому новому продукті"
+      ],
+      "a": 0
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Після зміни адреси для сповіщень система зберегла нове значення. Який текст найточніше зніме сумнів, куди прийде наступний лист?",
+      "o": [
+        "\"Зміни можна внести в налаштуваннях\"",
+        "\"Ваш профіль успішно відкрито\"",
+        "\"Нові листи надходитимуть на user@example.com\"",
+        "\"Адреса має допустимий формат\""
+      ],
+      "a": 2
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "У звіті потрібно окремо описати зміни видимих і керованих елементів кабінету. Який запис належить саме до цього опису?",
+      "o": [
+        "Поле пошуку та перемикач періоду об'єднали в один рядок",
+        "Зменшили комісію за повторне замовлення",
+        "Скоротили час розгляду заявки фахівцем після надсилання",
+        "Додали чергову зміну операторів на вихідні"
+      ],
+      "a": 0
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "На широкому екрані інструкція займає всю ширину вікна. Читачі гублять початок наступного рядка; контраст і розмір літер їх влаштовують. Що випробувати першим?",
+      "o": [
+        "Збільшити контраст рамки навколо статті",
+        "Розтягнути вирівнювання слів на всю ширину",
+        "Посилити насиченість заголовка інструкції",
+        "Обмежити ширину текстової колонки"
+      ],
+      "a": 3
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Усі учасники успішно змінили адресу доставки за схожий час. Яке питання допоможе оцінити ще й задоволеність взаємодією?",
+      "o": [
+        "\"Скільки полів було на останньому екрані?\"",
+        "\"Скільки секунд тривало збереження?\"",
+        "\"Чи оновилася адреса у підтвердженні?\"",
+        "\"Наскільки вас влаштував процес зміни адреси?\""
+      ],
+      "a": 3
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Редактори мають опублікувати виправлення саме для української версії сайту. Який показник найкраще відображає досягнення цієї мети?",
+      "o": [
+        "Частка редакторів, які оновили потрібну мовну версію",
+        "Кількість переглядів сторінки публікацій",
+        "Частка редакторів, яким сподобалося меню",
+        "Середня тривалість відкриття редактора"
+      ],
+      "a": 0
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "Під час оформлення Tab зі зменшення кількості переходить у підвал, а потім повертається до збільшення кількості. Поточний елемент добре видно. Що порушено?",
+      "o": [
+        "Логічну послідовність переходу фокусу",
+        "Контраст індикатора фокусу",
+        "Оформлення активного стану миші",
+        "Розмір області натискання пальцем"
+      ],
+      "a": 0
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Перед тестом працівник каже, що боїться \"не скласти перевірку\". Яка відповідь модератора збереже цінність спостереження?",
+      "o": [
+        "\"Я покажу найкоротший маршрут, а тоді ви його повторите\"",
+        "\"Ми перевіряємо прототип. Можна зупинитися і сказати, що неясно\"",
+        "\"Спробуйте зробити швидше, ніж попередні учасники\"",
+        "\"Спочатку вивчіть усі написи, щоб уникнути помилок\""
+      ],
+      "a": 1
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Після вибору події гість має увійти, а авторизований учасник одразу резервує місце. Чого бракує лінійній схемі, щоб відобразити фактичний маршрут?",
+      "o": [
+        "Точки рішення за наявністю авторизації з двома переходами",
+        "Другої назви для сторінки події в ієрархії",
+        "Окремого розміру шрифту для кнопки резервування",
+        "Позначення часу створення облікового запису"
+      ],
+      "a": 0
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "У тесті системи чернеток один автор без можливості відновлення втратив годину роботи. Інші п'ятеро поскаржилися на нерівні іконки. Що дослідити першим?",
+      "o": [
+        "Нерівні іконки, бо їх назвали більше учасників",
+        "Втрату введеного тексту та умови, за яких вона стається",
+        "Вибір шрифту для сторінки зі списком чернеток",
+        "Оновлення обкладинки редактора для всіх авторів"
+      ],
+      "a": 1
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "До обговорення стилю потрібно перевірити, чи оператор бачить номер замовлення перед тим, як вибере одержувача. Що варто показати?",
+      "o": [
+        "Добірку зразків оформлення карток",
+        "Каркас екрана з послідовністю потрібних блоків",
+        "Список дозволених станів кнопки",
+        "Карту вкладеності розділів кабінету"
+      ],
+      "a": 1
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Користувач відкрив зміну адреси в наявному замовленні й передумав до збереження. Куди має вести гілка \"Скасувати редагування\"?",
+      "o": [
+        "До повідомлення про скасування замовлення",
+        "До підтвердження, що нову адресу прийнято",
+        "До форми створення іншого замовлення",
+        "До замовлення з попередньою адресою"
+      ],
+      "a": 3
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "Картку клієнта намалювали окремо для шести екранів. Після зміни підпису дві версії лишилися старими. Як усунути джерело розбіжностей?",
+      "o": [
+        "Дублювати останню картку перед кожним оновленням",
+        "Створити спільний компонент та використати його екземпляри",
+        "Зберігати шість карток поруч на одній сторінці Figma",
+        "Позначати найновішу картку датою у назві шару"
+      ],
+      "a": 1
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Команда перейменувала дію після тесту, а в таблиці проблем хоче відмітити, що бар'єр зник. Яке свідчення це підтримає?",
+      "o": [
+        "Нові учасники виконали ту саму задачу без попереднього збою",
+        "Розробник підтвердив, що новий рядок додано до макета",
+        "Дизайнери проголосували за нову назву в чаті",
+        "Автор прототипу сам пройшов знайомий маршрут швидше"
+      ],
+      "a": 0
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "У звіті про тест календаря потрібен факт, який можна звірити із записом сесії. Який запис відповідає цій вимозі?",
+      "o": [
+        "\"Календар викликає недовіру в більшості клієнтів\"",
+        "\"Учасник двічі відкрив травень і повернувся до квітня\"",
+        "\"Учаснику бракує досвіду роботи з календарями\"",
+        "\"Проблему спричинила невдала логіка розробника\""
+      ],
+      "a": 1
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Журнал сервісу показує точний крок, на якому автори кидають публікацію. Команда хоче дізнатися, чого вони побоюються в цей момент. Як краще зібрати ці дані?",
+      "o": [
+        "Зіставити середній час публікації за днями",
+        "Порахувати частку сесій із мобільних пристроїв",
+        "Порахувати кількість відкриттів кожного кроку",
+        "Розпитати авторів про останню незавершену публікацію"
+      ],
+      "a": 3
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "На екрані видачі замовлення працівники спершу натискають яскраву кнопку друку копії. Основна дія - підтвердити видачу. Як змінити ієрархію?",
+      "o": [
+        "Додати біля принтера більшу іконку пристрою",
+        "Застосувати акцент друку до всіх дій екрана",
+        "Виділити підтвердження, а друк оформити як другорядну дію",
+        "Перемістити обидві дії до одного меню без підписів"
+      ],
+      "a": 2
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "\"Погодити\" неактивна, доки менеджер не вибере відповідального. Він бачить кнопку, але не знає, як її активувати. Що варто додати?",
+      "o": [
+        "Темнішу рамку навколо неактивної кнопки",
+        "Пояснення \"Спочатку оберіть відповідального\" біля дії",
+        "Повідомлення про успішне погодження після натискання",
+        "Лічильник уже погоджених записів біля кнопки"
+      ],
+      "a": 1
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "У приміщенні оператор читає другорядні підписи, а надворі світло-сірий текст зливається з білим фоном. Розмір підписів його влаштовує. Що перевірити?",
+      "o": [
+        "Частоту зміни орієнтації екрана",
+        "Кількість рівнів у меню оператора",
+        "Порядок пунктів у формі підтвердження",
+        "Контраст тексту підписів відносно їхнього фону"
+      ],
+      "a": 3
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Потрібно перевірити, чи не опинилася сторінка рахунку одночасно в трьох непов'язаних розділах. Який артефакт покаже це найкраще?",
+      "o": [
+        "Sitemap кабінету",
+        "Task flow оплати",
+        "Сценарій одного візиту",
+        "Wireframe рахунку"
+      ],
+      "a": 0
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "Дизайнер готує вигляд перемикача саме на мить, коли користувач утримує кнопку миші натиснутою. Який стан він описує?",
+      "o": [
+        "Hover",
+        "Focus",
+        "Pressed",
+        "Loading"
+      ],
+      "a": 2
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Новий співробітник уперше відкриває \"Мої звіти\". Запит успішний, фільтрів немає, жодного звіту ще не створено. Який наступний крок доречний?",
+      "o": [
+        "Запропонувати створити перший звіт",
+        "Запропонувати прибрати пошукові обмеження",
+        "Запропонувати продовжити редагування чернетки",
+        "Запропонувати відновити зв'язок із сервером"
+      ],
+      "a": 0
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Для екрана порівняння тарифів ще невідомо, які рядки мають стояти поруч. Сьогодні треба випробувати три порядки блоків. Який матеріал підготувати?",
+      "o": [
+        "Три грубі ескізи з різним розташуванням даних",
+        "Один деталізований екран з остаточною палітрою",
+        "Клікабельний тур сторінками оплати",
+        "Добірку референсів для оформлення цін"
+      ],
+      "a": 0
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "AI-помічник складає огляд тільки з файлів, які користувач обрав у поточному сеансі. Клієнти очікують огляду всього архіву. Що уточнити до запуску?",
+      "o": [
+        "Які документи потраплять у поточний огляд",
+        "Як змінити назву вже готового огляду",
+        "Який шрифт буде у фінальному документі",
+        "Скільки оглядів сформували інші клієнти"
+      ],
+      "a": 0
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "На екрані кошторису замовник перед погодженням бачить три проміжні суми й підсумок, оформлені однаково. Що допоможе швидко знайти суму до сплати?",
+      "o": [
+        "Упорядкувати всі суми за кількістю цифр",
+        "Прибрати назви проміжних сум, залишивши числа",
+        "Показати всі суми однаковим напівжирним шрифтом",
+        "Відокремити й акцентувати підсумок із підписом його ролі"
+      ],
+      "a": 3
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "Мобільний маршрут оформлення складається з адреси, часу й підтвердження. Що зробити на широкому екрані, щоб зберегти знайомий сценарій?",
+      "o": [
+        "Додати бічне резюме, зберігши порядок основних кроків",
+        "Почати з підтвердження та винести адресу в підменю",
+        "Сховати вибір часу в інше меню лише для десктопа",
+        "Поміняти послідовність на ту, що краще заповнює колонки"
+      ],
+      "a": 0
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Клієнт за хвилину забронював місце, але до поїздки тричі телефонував, бо квиток і лист містили різні адреси посадки. Що найповніше охоплює предмет цієї скарги?",
+      "o": [
+        "Кількість помилок під час оплати",
+        "UI форми вибору місця",
+        "UX сервісу від бронювання до посадки",
+        "Час заповнення пасажирських даних"
+      ],
+      "a": 2
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Аналітик просить відтворити лише послідовність дій працівника, який успішно подає відпустку з першої спроби. Що підготувати?",
+      "o": [
+        "Персону працівника",
+        "Task flow подання заяви",
+        "Схему станів поля дати",
+        "Sitemap кадрового порталу"
+      ],
+      "a": 1
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Лише після підказки модератора учасник знайшов архів і завершив завдання. Як зафіксувати цей прохід?",
+      "o": [
+        "Завершено самостійно, оскільки останнє натискання виконав учасник",
+        "Вилучено зі спостережень, оскільки результат став позитивним",
+        "Завершено з допомогою, із зазначенням кроку та підказки",
+        "Не розпочато, оскільки учасник не знайшов архів сам"
+      ],
+      "a": 2
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "У команді є час задокументувати один компонент для першої версії продукту. Який кандидат найкраще відповідає меті повторного використання?",
+      "o": [
+        "Екран підсумків, запланований для одиничного звіту",
+        "Ескіз промосторінки, яку ще не включили до продукту",
+        "Рядок погодження, який однаково працює в п'яти чергах",
+        "Складний банер для єдиної сторінки запуску продукту"
+      ],
+      "a": 2
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Перед візуальним оформленням кабінету аналітика студент зібрав десять прикладів. Який критерій допоможе відібрати доречні референси?",
+      "o": [
+        "Чи показують вони, як привернути увагу до потрібних аналітику даних",
+        "Чи відповідає палітра найбільшому числу особистих уподобань",
+        "Чи належать усі приклади до однієї дизайнерської студії",
+        "Чи містять приклади однакову кількість відтінків"
+      ],
+      "a": 0
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "Підпис \"За місяць\" стоїть посередині між двома цінами. Клієнти відносять його до різних планів. Як уточнити зв'язок засобами відступів?",
+      "o": [
+        "Зробити проміжки до обох цін однаковими",
+        "Наблизити підпис до його ціни й віддалити від сусідньої",
+        "Збільшити відступ над назвою всієї сторінки",
+        "Рівномірно віддалити підпис від обох цін"
+      ],
+      "a": 1
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "На навчальному стенді працівники легко відмічають приймання товару. На складі вони тримають коробку однією рукою і відкладають введення до кінця зміни. Що перевірити насамперед?",
+      "o": [
+        "Чи швидше вводить код адміністратор за робочим столом",
+        "Чи зростає швидкість, якщо товар вводять наприкінці зміни",
+        "Чи можна зафіксувати приймання однією вільною рукою",
+        "Чи швидко можна знайти вже введені коди у звіті зміни"
+      ],
+      "a": 2
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Користувач обирає тариф, переходить до додаткових послуг і повертається назад, щоб пригадати включений обсяг. Яка зміна зменшить потребу тримати ці дані в пам'яті?",
+      "o": [
+        "Збільшити тривалість перегляду першого екрана",
+        "Показати повні умови в листі після оплати",
+        "Додати пошук на сторінці з усіма тарифами",
+        "Показати умови обраного тарифу біля додаткових послуг"
+      ],
+      "a": 3
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Диспетчери називають панель інцидентів зрозумілою. Команда підозрює, що під час зміни частину роботи вони виконують у блокноті. Що дасть пряме свідчення цього?",
+      "o": [
+        "Опитування про загальне враження від панелі",
+        "Рейтинг бажаних функцій серед керівників",
+        "Порівняння назв розділів у двох конкурентів",
+        "Спостереження за опрацюванням інциденту під час зміни"
+      ],
+      "a": 3
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "У дизайн-системі змінюють стандартний внутрішній відступ картки. Яке рішення дасть змогу застосувати зміну до всіх пов'язаних карток?",
+      "o": [
+        "Змінити зовнішнє поле контейнера на одному екрані",
+        "Виправити першу картку кожного розділу вручну",
+        "Створити нову сторінку зі зразками більших відступів",
+        "Змінити значення токена, який використовують ці картки"
+      ],
+      "a": 3
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Один із десяти учасників запропонував голосовий пошук, решта про спосіб введення не говорили. Що дозволяють стверджувати ці дані?",
+      "o": [
+        "Голосовий пошук є потребою всього сегмента",
+        "Дев'ять учасників віддають перевагу введенню з клавіатури",
+        "Є окрема пропозиція, потребу за нею ще треба з'ясувати",
+        "Голосове введення вже можна виключити з дослідження"
+      ],
+      "a": 2
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "Автор макета стверджує, що заявку можна повністю оформити з клавіатури. Яка перевірка дасть найкращий доказ?",
+      "o": [
+        "Проглянути список кольорів для стану focus у Figma",
+        "Відкрити готову заявку і прокрутити її клавішами",
+        "Перевірити перше поле клавішею Tab, решту заповнити мишею",
+        "Пройти від відкриття форми до підтвердження лише клавішами"
+      ],
+      "a": 3
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "На зупинці пасажир відкриває мобільний сервіс, щоб дізнатися час наступного рейсу. Який блок розмістити першим після назви зупинки?",
+      "o": [
+        "Огляд квитків, доступних для різних міст",
+        "Налаштування вигляду карти району",
+        "Історію всіх змін міської маршрутної мережі",
+        "Найближчі відправлення з цієї зупинки"
+      ],
+      "a": 3
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "Кнопка має однакову поведінку на різних екранах, але різний текст і часом іконку. Як налаштувати її для авторів макетів?",
+      "o": [
+        "Вести окрему бібліотеку кнопок для кожного напису",
+        "Після вставлення від'єднувати кнопку від оригіналу",
+        "Винести напис і наявність іконки у властивості компонента",
+        "Зберігати текст кожної кнопки як назву її стану"
+      ],
+      "a": 2
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Студент порівнює два сайти прокату, щоб обрати спосіб продовження оренди. Який запис найкраще обґрунтовує висновок про зручність маршруту?",
+      "o": [
+        "\"Другий сайт використовує палітру, знайому нашій команді\"",
+        "\"В обох каталогах однакова кількість категорій товарів\"",
+        "\"Сайт А показує нову дату до згоди, сайт Б - лише в листі\"",
+        "\"Перший сайт частіше трапляється у результатах пошуку\""
+      ],
+      "a": 2
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "Заголовок одного розділу схожий на примітку іншого. Читач не розуміє, де починається наступна частина. Яке правило варто запровадити?",
+      "o": [
+        "Однакову насиченість усіх рядків на сторінці",
+        "Вибір розміру заголовка за довжиною розділу",
+        "Окремий шрифт для кожної теми документа",
+        "Спільний текстовий стиль для заголовків одного рівня"
+      ],
+      "a": 3
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Учасники пропускають дзвінок клієнта, бо заміна чергового лишається тільки в приватній переписці. Яке формулювання залишає команді простір для різних рішень?",
+      "o": [
+        "Черговим потрібен бот, який копіюватиме повідомлення про заміну зі спільного чату",
+        "Черговим потрібно знати, хто прийняв зміну, бо домовленість бачать лише двоє",
+        "Слід перенести передачу зміни у спільний календар",
+        "Треба додати картку нового чергового з кнопкою підтвердження передачі зміни"
+      ],
+      "a": 1
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Розробник отримав зображення успішного оформлення. Він не знає, що показати, коли сервер відхилить прострочений резерв. Що передати?",
+      "o": [
+        "Референси кольорової гами для сервісів резервування",
+        "Опис переходу після відмови, текст повідомлення й доступну дію",
+        "Список усіх авторів початкової версії макета",
+        "Експорт успішного екрана з вищою роздільністю"
+      ],
+      "a": 1
+    },
+    {
+      "t": 1,
+      "l": 1,
+      "q": "Під час інтерв'ю нічні чергові описали роботу між викликами та потребу швидко відновити чернетку. Що включити до персони цього сегмента?",
+      "o": [
+        "Середній вік знайомих дизайнера, які працюють уночі",
+        "Переривчастий режим роботи та звичку повертатися до чернетки",
+        "Припущення, що нічні чергові не довіряють автоматизації",
+        "Улюблений бренд телефона, вибраний автором макета"
+      ],
+      "a": 1
+    },
+    {
+      "t": 3,
+      "l": 1,
+      "q": "У бібліотеці є одна кнопка для звичайного збереження та інша для видалення проєкту. Відмінність зберігається і під час наведення, і під час натискання. Що вона описує?",
+      "o": [
+        "Властивість довжини напису",
+        "Варіант компонента за роллю дії",
+        "Умову зміни ширини макета",
+        "Стан компонента під час очікування"
+      ],
+      "a": 1
+    },
+    {
+      "t": 2,
+      "l": 1,
+      "q": "Абонент хоче звірити суму за місяць і завантажити відповідну квитанцію. Зараз ці дії рознесено за відділами компанії. Як організувати доступ?",
+      "o": [
+        "Згрупувати суми за підрозділами, які їх розрахували",
+        "Показати суму й квитанцію разом у деталях нарахування",
+        "Винести всі PDF сервісу в окреме загальне сховище",
+        "Залишити посилання на квитанції в розділі бухгалтерії"
+      ],
+      "a": 1
+    },
+    {
+      "t": 3,
+      "l": 2,
+      "q": "Кандидат подає заявку без миші. До списку вакансій можна дійти Tab, але вибір відкривається лише натисканням миші. Після вибору фокус переходить у підвал, а на \"Подати\" рамки фокусу не видно. Які зміни дадуть пройти цей маршрут із клавіатури?",
+      "o": [
+        "Перенести підвал вище за форму у візуальному оформленні",
+        "Показувати помітний фокус на кнопці подання",
+        "Збільшити зону кліку мишею у списку вакансій",
+        "Зробити відкриття й вибір вакансії доступними з клавіатури",
+        "Після вибору продовжувати перехід фокусу в логічній послідовності форми",
+        "Змінити колір кнопки лише в момент наведення вказівника",
+        "Відкривати список вакансій після подвійного кліку"
+      ],
+      "a": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "t": 1,
+      "l": 2,
+      "q": "Вісім комірників шукали партію товару за тією самою накладною у двох версіях кабінету. У версії А правильну партію знайшли 6 із 8, у версії Б - 8 із 8. Медіанний час серед успішних спроб становив відповідно 54 і 38 секунд. Вражень учасників не збирали. Які твердження можна включити до звіту?",
+      "o": [
+        "Виграш у часі на 16 секунд стосується кожного комірника",
+        "Обидві невдалі спроби у версії А спричинила навігація",
+        "Для оцінки задоволеності потрібно окремо запитати учасників",
+        "Версія Б викликала в учасників вищу довіру до залишків",
+        "Кожен із шести успішних у версії А знайшов товар швидше у Б",
+        "Серед успішних спроб медіанний час у Б був меншим",
+        "У версії Б у цій групі більше людей досягли мети"
+      ],
+      "a": [
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "t": 3,
+      "l": 2,
+      "q": "Оператор вводить номер партії. Поле повинне показувати, де він друкує, відрізняти заповнене значення до перевірки й пояснювати відхилення після перевірки. Які правила станів передати розробнику?",
+      "o": [
+        "Disabled використовувати щоразу, коли курсор вийшов із поля",
+        "Default з порожнім значенням відображати після будь-якої помилки",
+        "Success показувати одразу після введення першого символу",
+        "Hover вважати підтвердженням правильного формату номера",
+        "Error після відхилення супроводжувати поясненням потрібного виправлення",
+        "Focus показувати, коли поле отримало клавіатурний фокус",
+        "Filled використовувати для введеного значення без висновку про його правильність"
+      ],
+      "a": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "t": 2,
+      "l": 2,
+      "q": "Аналітик шукає подані звіти. Зараз один напис \"Немає даних\" з'являється для нового акаунта, для пошуку без збігів і для збою завантаження. Які пари \"ситуація - доступна дія\" повинні ввійти до User Flow, щоб аналітик міг продовжити роботу?",
+      "o": [
+        "Запит без збігів - змінити умови пошуку",
+        "Пошук без збігів - створити новий обліковий запис",
+        "Новий акаунт без звітів - перейти до створення першого звіту",
+        "Збій отримання переліку - підтвердити видалення старих звітів",
+        "Новий акаунт без звітів - відновити останню архівну версію",
+        "Збій отримання переліку - змінити назву знайденого звіту",
+        "Збій отримання переліку - повторити завантаження"
+      ],
+      "a": [
+        0,
+        2,
+        6
+      ]
+    },
+    {
+      "t": 1,
+      "l": 2,
+      "q": "Координатори релізів ведуть статуси частково в чаті. Команда припускає, що їм потрібна дошка, але ще не знає, чому чинний трекер не задовольняє їх у день випуску. Які запитання допоможуть дослідити досвід до обговорення дошки?",
+      "o": [
+        "\"Скільки колонок ви б хотіли на нашій новій дошці?\"",
+        "\"Вам заважала саме відсутність кольорових позначок?\"",
+        "\"Що ви зробили з отриманою відповіддю під час того релізу?\"",
+        "\"Коли інформації бракувало, як ви з'ясували, що відбувається?\"",
+        "\"Ви погоджуєтесь, що дошка зробила б випуск прозорішим?\"",
+        "\"Ви обрали б дошку в чаті чи дошку в трекері?\"",
+        "\"Пригадайте останній реліз. Де ви спочатку шукали поточний статус?\""
+      ],
+      "a": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "t": 1,
+      "l": 2,
+      "q": "Під час тесту бухгалтер шукав експорт за березень. Він відкрив \"Друк\", сказав \"думав, тут і таблиця\", повернувся та знайшов експорт через 40 секунд без підказки. Які записи можна внести як дані цієї сесії?",
+      "o": [
+        "Бухгалтер очікував побачити таблицю серед дій друку",
+        "Першим вибором був розділ \"Друк\"",
+        "Причиною помилки був низький контраст кнопки експорту",
+        "Перейменування розділу скоротить час пошуку вдвічі",
+        "Без підказки учасник не зміг виконати завдання",
+        "Учасник самостійно знайшов експорт через 40 секунд",
+        "Бухгалтер не володіє базовими навичками роботи зі звітами"
+      ],
+      "a": [
+        0,
+        1,
+        5
+      ]
+    },
+    {
+      "t": 3,
+      "l": 2,
+      "q": "У кабінеті модератора дві однаково помітні сусідні кнопки - \"Зберегти\" й \"Видалити простір\". Видалення інколи недоступне через активні проєкти. Оператори плутають дії та не розуміють причини недоступності. Які правила включити до документації компонента?",
+      "o": [
+        "Позначати недоступність видалення як стан loading",
+        "Використовувати destructive для дії видалення простору",
+        "Приховувати пояснення недоступності до наступного успішного видалення",
+        "Показувати причину недоступності, коли простір має активні проєкти",
+        "Візуально відділяти видалення від звичайного збереження",
+        "Описати видалення тим самим нейтральним написом, що й збереження",
+        "Вибирати primary для обох дій за їхньою частотою використання"
+      ],
+      "a": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "t": 2,
+      "l": 2,
+      "q": "Помічник служби підтримки готує відповідь зі звернення клієнта. У прототипі текст із приватними даними передається відразу, відповідь автоматично надсилається клієнтові, а менеджер не бачить, які факти звірити. Які правки дадуть менеджерові контроль над даними та відповіддю?",
+      "o": [
+        "Надсилати відповідь автоматично, якщо в ній немає порожніх полів",
+        "Позначити згенеровані твердження, які менеджерові слід звірити зі зверненням",
+        "Показувати результат як редаговану чернетку до надсилання клієнтові",
+        "Запитувати дозвіл на використання даних у квитанції після надсилання",
+        "До передавання пояснювати склад даних і запитувати згоду",
+        "Підписувати кожен згенерований текст як перевірений службою підтримки",
+        "Припиняти доступ до початкового звернення, щойно чернетка готова"
+      ],
+      "a": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "t": 2,
+      "l": 2,
+      "q": "Під час виправлення платіжних реквізитів користувач бачить два заповнені поля без назв. Одне поле обов'язкове, про це форма повідомляє після відправлення. Помилка позначається лише червоною рамкою. Які правки допоможуть заповнити й виправити форму?",
+      "o": [
+        "Після першої помилки обвести обидва поля помітнішою рамкою",
+        "Додати до відповідного поля текст про помилку та спосіб її виправлення",
+        "Позначити обов'язковість потрібного поля до надсилання",
+        "Описати вимогу щодо обов'язковості в листі після відмови",
+        "Поміняти місцями поля без додавання підписів",
+        "Залишити назви полів видимими поруч із введеними значеннями",
+        "Збільшити контраст placeholder тільки в порожньому стані"
+      ],
+      "a": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "t": 3,
+      "l": 2,
+      "q": "Оператори працюють із трьома пов'язаними екранами реєстру. Рядок справи на кожному екрані намальовано окремо, однакові за роллю підписи різняться, відступи задано вручну. Відмінних вимог до цих елементів немає. Які зміни усунуть причини розбіжностей?",
+      "o": [
+        "Взяти еталонний знімок і за ним вручну оновлювати локальні копії",
+        "Застосувати один компонент рядка справи на трьох екранах",
+        "Прив'язати однакові за роллю підписи до спільного текстового стилю",
+        "Дібрати власну шкалу відступів для кожного з трьох екранів",
+        "Використати токени для повторюваних внутрішніх відступів",
+        "Щоразу від'єднувати рядок від компонента перед зміною тексту",
+        "Назвати локальні шари однаково, зберігши незалежні значення"
+      ],
+      "a": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "t": 3,
+      "l": 2,
+      "q": "Для каталогу підписали два макети \"телефон\" і \"десктоп\". На проміжній ширині зникає ціна, а після збільшення тексту назви перекривають дію покупки. Покупцеві треба бачити і назву, і ціну до натискання. Які перевірки виявлять, де правило перебудови дає збій?",
+      "o": [
+        "Визначити успішність адаптації за роздільною здатністю зображення",
+        "Змінювати доступну ширину поступово, стежачи за ціною та дією",
+        "Для оцінки вузьких екранів залишити лише короткі назви",
+        "Прийняти ширини двох еталонних знімків за всі можливі умови",
+        "Перевірити, чи можна купити товар після переходу до однієї колонки",
+        "Перевірити колір обкладинок за незмінних розмірів вікна",
+        "Повторити перевірку зі збільшеним текстом і довгими назвами"
+      ],
+      "a": [
+        1,
+        4,
+        6
+      ]
+    },
+    {
+      "t": 2,
+      "l": 2,
+      "q": "У B2B-магазині закупівельник шукає накладну та повторює купівлю за номером попереднього замовлення. Нині накладна в \"Бухгалтерії\", повторення у \"Продажах\", а \"Операції\" теж ведуть до історії. Пошук за номером працює. Які зміни допоможуть знайти замовлення та виконати обидві дії в його контексті?",
+      "o": [
+        "Навіть після вибору замовлення вимагати пошуку накладної за номером у списку бухгалтерії",
+        "Винести накладні в список файлів без прив'язки до замовлення",
+        "Розмістити дію повторної купівлі в тому самому замовленні",
+        "Відкривати накладну для вибраного замовлення з його картки",
+        "Починати повторну купівлю з порожнього кошика, до якого товари добирають заново",
+        "Позначити в меню один зрозумілий вхід до історії замовлень",
+        "Зробити основним входом до накладних довідник підрозділів"
+      ],
+      "a": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "t": 2,
+      "l": 2,
+      "q": "Водій приймає замовлення на стоянці зі слабким зв'язком. Після натискання екран мовчить. Водій повторює дію і вирушає, хоча замовлення іноді так і не прийняте. Які три відповіді системи дадуть йому зрозуміти, чи можна вирушати, на різних етапах цієї дії?",
+      "o": [
+        "Показувати \"Прийнято\" в момент першого дотику водія",
+        "У разі відмови повідомити, що прийняття не відбулося, і дозволити повтор",
+        "Одразу показати, що відповідь на запит ще очікується",
+        "Після відмови перейти до наступного замовлення без пояснення",
+        "За повільного зв'язку прибрати всі відомості про поточне замовлення",
+        "Після підтвердження сервера показати статус \"Замовлення прийнято\"",
+        "Після надсилання повернути водія на стартовий екран без статусу"
+      ],
+      "a": [
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "t": 2,
+      "l": 2,
+      "q": "Вебкоманда проєктує заявку на грант. Невідомо, чи зручно групувати поля за документами, чи заявник знаходить повернення до чернетки та чи читає примітку в остаточному оформленні. Бюджет дозволяє відтворювати деталі лише там, де вони впливають на перевірку. Які рішення доцільні?",
+      "o": [
+        "Оцінити успішність повернення за одним знімком початкової сторінки",
+        "Порівняти групування полів на двох швидких ескізах",
+        "Вибрати групування за кольорами moodboard без зображення самих полів",
+        "Перевірити читабельність примітки в макеті з остаточними стилями",
+        "Перевірити контраст примітки за каркасом без заданих кольорів",
+        "Перевірити повернення до чернетки в каркасі з переходами",
+        "Замінити перевірку маршруту опитуванням про улюблений стиль"
+      ],
+      "a": [
+        1,
+        3,
+        5
+      ]
+    },
+    {
+      "t": 1,
+      "l": 2,
+      "q": "Після зміни меню аналітики хочуть перевірити, чи нові продавці самостійно знаходять повернення коштів. У першій сесії модератор називав шлях, а в нотатках лишилися тільки оцінки оформлення. Які зміни потрібні протоколу нового тесту?",
+      "o": [
+        "Перед стартом провести учасників потрібними вкладками для однакових умов",
+        "Залучити продавців, які відповідають контексту першого самостійного повернення",
+        "Вважати перше натискання на будь-який платіж успішним завершенням",
+        "Оцінювати результат за кількістю позитивних коментарів про вигляд",
+        "Замінити проходження питанням, чи здається меню простішим",
+        "Дати задачу про повернення конкретного платежу без назв пунктів меню",
+        "Фіксувати фактичний маршрут, зупинки та завершення з допомогою чи без неї"
+      ],
+      "a": [
+        1,
+        5,
+        6
+      ]
+    },
+    {
+      "t": 1,
+      "l": 2,
+      "q": "У чотирьох інтерв'ю з координаторами сервісу прозвучало: \"Виходжу до клієнта між двома дзвінками\", \"Знімаю адресу з екрана перед виходом\", \"У підвалі зв'язок зникає\". Троє незалежно описали повернення до заявки зі знімка екрана. Які елементи персони можна обґрунтувати цими даними?",
+      "o": [
+        "Типовий координатор має низькі цифрові навички",
+        "Координатори перемикаються між дзвінками й виїздами",
+        "Координатори роблять знімки через недовіру до роботодавця",
+        "Більшість координаторів віддає перевагу голосовому введенню адреси",
+        "Доступ до даних під час перерв зв'язку важливий для цього сценарію",
+        "Серед зафіксованих способів роботи є збереження адреси знімком екрана",
+        "Виїзна робота відбувається переважно в нічний час"
+      ],
+      "a": [
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "t": 1,
+      "l": 2,
+      "q": "Команда сервісу прокату порівнює два сайти. Її цікавить, чи зможе відвідувач із телефона до бронювання дізнатися повну вартість оренди велосипеда на вихідні. Ціни залежать від дати й комплектації. Які дії зроблять порівняння придатним для цього рішення?",
+      "o": [
+        "Порівняти найнижчі ціни на банерах замість проходження оформлення",
+        "Зарахувати фінальну суму з листа після бронювання як видиму до нього",
+        "Зафіксувати крок, на якому стає відома сума з обов'язковими зборами",
+        "Взяти для кожного сайту той комплект, який відкрився першим",
+        "Оцінити доступність суми за кількістю способів оплати на сайті",
+        "Перевірити обидва маршрути на телефоні до моменту бронювання",
+        "Обрати для обох сайтів ті самі дати й еквівалентну комплектацію"
+      ],
+      "a": [
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "t": 3,
+      "l": 2,
+      "q": "Працівник читає термінальні повідомлення біля вікна. Сірий текст стану \"Очікує\" губиться на фоні, успіх і помилку відрізняє лише колір, а при збільшенні останнє слово зникає. Які зміни дадуть йому можливість прочитати й розрізнити статуси?",
+      "o": [
+        "Зберегти фіксовану висоту й скоротити збільшений текст трикрапкою",
+        "Додати видимі словесні позначення успіху й помилки",
+        "Дозволити блоку статусу вміщувати збільшений текст",
+        "Замінити червоний і зелений двома іншими кольорами без підписів",
+        "Підсилити контраст тексту \"Очікує\" відносно фону",
+        "Збільшити насиченість декоративної рамки довкола термінала",
+        "Перенести всі пояснення у підказки, що з'являються за наведення"
+      ],
+      "a": [
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "t": 2,
+      "l": 2,
+      "q": "Користувач резервує обладнання. Дизайнер передав вигляд успішної броні, але розробники по-різному реалізували мобільну форму, очікування підтвердження та зайнятий слот. Які доповнення до handoff усунуть ці три розбіжності?",
+      "o": [
+        "Передати добірку зразків бронювання з інших сервісів без опису потрібного переходу",
+        "Передати палітру всіх екранів без правил використання",
+        "Задати текст і наступний перехід, коли слот щойно зайняли",
+        "Додати збільшене зображення успішного квитка без інших станів",
+        "Замінити схему сценарію коротким описом цільової аудиторії",
+        "Задати стан між надсиланням запиту та підтвердженням сервера",
+        "Описати, як поля й основна дія перебудовуються на вузькому екрані"
+      ],
+      "a": [
+        2,
+        5,
+        6
+      ]
+    },
+    {
+      "t": 1,
+      "l": 2,
+      "q": "Шестеро менеджерів тестували оплату. Один повторний запит спричинив друге списання без можливості скасування. Четверо витратили зайві 15 секунд на вибір фільтра й завершили задачу самі. Двоє помітили різний радіус карток без впливу на дії. Які висновки враховують вплив і відновлення?",
+      "o": [
+        "Фільтр слід поставити вище за подвійне списання через чотири згадки",
+        "Фільтр варто розглядати як перешкоду, що подовжує виконання",
+        "Подвійне списання потребує високого пріоритету навіть за одного випадку",
+        "Різницю радіусів можна віднести до косметичних за цими спостереженнями",
+        "Подвійне списання можна закрити як випадковість після одного повідомлення",
+        "Радіуси мають середній пріоритет, бо їх помітили дві людини",
+        "Усі три знахідки мають однаковий вплив, бо виникли під час однієї задачі"
+      ],
+      "a": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "t": 1,
+      "l": 2,
+      "q": "Десять операторів підтримки запросили добровільно. Семеро розповіли, що звіряють номер договору в іншій вкладці. За чотирма операторами спостерігали під час зміни, і троє з них справді так зробили. Які висновки придатні для звіту?",
+      "o": [
+        "Причиною переходів є недостатня швидкість відкриття договору",
+        "У звіті варто розділити сім самозвітів і три спостережені випадки",
+        "Зіставлення вкладок потрібне рівно 70 % усіх операторів служби",
+        "Для оцінки частки в усій службі потрібні дані про ширше коло операторів",
+        "Четвертий оператор під спостереженням не використовує цей прийом взагалі",
+        "Семеро опитаних і троє спостережених - десять різних підтверджень",
+        "Звірення в іншій вкладці повторювалось і в розповідях, і під час роботи"
+      ],
+      "a": [
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "t": 2,
+      "l": 2,
+      "q": "Адміністратор відкликає запрошення до проєкту. Зараз до дії є кнопка \"ОК\", після успіху або відмови сервера показується однакове \"Готово\". За відмови попереднє запрошення діє, дозволена повторна спроба. Які формулювання можна використати на відповідних етапах?",
+      "o": [
+        "На кнопці - \"Видалити учасника з проєкту\"",
+        "До надсилання запиту - \"Доступ за посиланням припинено\"",
+        "Після відмови - \"Посилання деактивовано. Відповідь сервера затримується\"",
+        "Після успіху - \"Запрошення надіслано повторно\"",
+        "Після відмови - \"Запрошення ще діє. Спробуйте відкликати його знову\"",
+        "На кнопці - \"Відкликати запрошення\"",
+        "Після успіху - \"Запрошення відкликано. Попереднє посилання вже не діє\""
+      ],
+      "a": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "t": 1,
+      "l": 2,
+      "q": "Клієнти сервісу ремонту запитують, чому термін у кабінеті змінився. Продуктова команда хоче розділити три питання: якими словами описують сумнів, де його видно в поведінці та як часто клієнти з ним стикаються. Які відповідності між питанням і збором даних обґрунтовані?",
+      "o": [
+        "Для оцінки поширеності опитати вибірку клієнтів про цей випадок",
+        "Для поширеності докладно розібрати одну найдовшу скаргу",
+        "Для місця зупинки спостерігати за перевіркою терміну в кабінеті",
+        "Для словника клієнтів проаналізувати формулювання реальних звернень",
+        "Для причини сумніву використати тільки загальну кількість входів",
+        "Для фактичного місця зупинки попросити дизайнера назвати складний екран",
+        "Для словника клієнтів виписати внутрішні назви подій із коду"
+      ],
+      "a": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "t": 2,
+      "l": 2,
+      "q": "Відвідувач бронює робоче місце. Гість має ввійти зі збереженням вибору, місце може зайняти інший клієнт, а номер броні з'являється лише після відповіді сервера. Команда має лінійну схему \"Місце → Підтвердити → Номер\". Які переходи потрібні, щоб схема відповідала умовам?",
+      "o": [
+        "При конфлікті місць відкривати екран номера початкової броні",
+        "Перед входом скидати вибір та закінчувати маршрут гостя",
+        "Завершувати бронювання відразу після вибору місця",
+        "Після входу повернути гостя до підтвердження вибраного місця",
+        "За конфлікту доступності повернутися до вибору вільного місця",
+        "Переходити до номера броні після успішної відповіді сервера",
+        "Відправляти авторизованого клієнта на реєстрацію нового акаунта"
+      ],
+      "a": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "t": 3,
+      "l": 2,
+      "q": "Монтер на виїзді відкриває телефоном заявку, звіряє адресу та позначає прибуття. На широкому екрані першою стоїть історія клієнта. На телефоні адреса обрізається, а основна дія за межами видимої ширини. Які зміни підтримають виїзний сценарій?",
+      "o": [
+        "Прибрати адресу з мобільної версії, лишивши короткий номер заявки",
+        "Дозволити довгій адресі переноситися у вертикальній картці",
+        "Замінити дію прибуття підказкою, доступною при наведенні миші",
+        "Надати історії клієнта всю першу сторінку на вузькому екрані",
+        "Стиснути три настільні колонки, зберігши їхній початковий порядок",
+        "Розмістити дію прибуття в межах ширини мобільного блока",
+        "Поставити адресу й дію прибуття перед історією клієнта"
+      ],
+      "a": [
+        1,
+        5,
+        6
+      ]
+    },
+    {
+      "t": 3,
+      "l": 2,
+      "q": "Перед надсиланням листа 4 із 6 редакторів не помітили, що обрана вся клієнтська база замість тестової групи. Вони читали тему листа й одразу тиснули \"Надіслати\". Команда може змінити лише композицію та тексти цього екрана. Що допоможе перевірити адресатів саме до відправлення?",
+      "o": [
+        "Сховати параметри аудиторії у згорнутий блок під прикладами",
+        "Виділити назву сервісу найконтрастнішим заголовком екрана",
+        "Надати блоку отримувачів більшу візуальну вагу за декоративну обкладинку",
+        "Уточнити напис кнопки, вказавши, кому піде цей лист",
+        "Відвести більше місця під перегляд ілюстрацій листа",
+        "Показати назву аудиторії та кількість отримувачів біля дії надсилання",
+        "Показати склад аудиторії тільки у звіті після завершення розсилки"
+      ],
+      "a": [
+        2,
+        3,
+        5
+      ]
+    },
+    {
+      "t": 2,
+      "l": 2,
+      "q": "Користувач замовляє сховище на місяць. Автопродовження вже ввімкнено, періодичність списання видно лише після оплати, а дія \"Пропустити\" насправді підключає резервну копію за доплату. Команда має зберегти обидві платні послуги як доступні пропозиції. Які зміни дадуть користувачеві поінформований вибір?",
+      "o": [
+        "Вмикати резервну копію після короткої паузи на екрані вибору",
+        "Назвати автопродовження \"Рекомендовані налаштування\" без суми",
+        "Показати суму й періодичність поновлення до підтвердження покупки",
+        "Розділити підключення резервної копії та продовження без неї",
+        "Пояснити значення дії \"Пропустити\" у довіднику для підтримки",
+        "Перелічити всі додаткові списання у квитанції після оплати",
+        "Запропонувати користувачеві самому ввімкнути автоматичне поновлення"
+      ],
+      "a": [
+        2,
+        3,
+        6
+      ]
+    },
+    {
+      "t": 2,
+      "l": 2,
+      "q": "Оператор повертає один товар із замовлення на три позиції. У каркасах є список замовлень і фінальний напис \"Повернення оформлено\". До стилізації потрібно переконатися, що оператор обрав правильний товар, перевірив суму й може виправити вибір. Які блоки потрібні для такої перевірки?",
+      "o": [
+        "Список інших замовлень покупця замість деталей поточного",
+        "Панель звітності зі зведенням попередніх повернень за клієнтом",
+        "Довідка з правилами повторної покупки вже повернених позицій",
+        "Статистика причин повернення за попередній квартал",
+        "Підсумок повернення з вибраною позицією та сумою",
+        "Перехід з підсумку до зміни вибраного товару",
+        "Перелік позицій із вибором конкретного товару"
+      ],
+      "a": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "t": 3,
+      "l": 2,
+      "q": "У мобільному списку рахунків користувачі плутають, до якого рахунку належить термін оплати: він на однаковій відстані від двох записів. Суми розкидані по різних осях, а декоративні лінії схожі на межі записів. Змінювати склад даних не можна. Які правки допоможуть читати записи?",
+      "o": [
+        "Узгодити вирівнювання сум у повторюваних блоках",
+        "Наблизити термін до номера й суми відповідного рахунку",
+        "Зробити межі між рахунками виразнішими за внутрішні декоративні поділи",
+        "Збільшити проміжок між номером рахунку й датою всередині запису",
+        "Застосувати однаковий роздільник між кожними двома рядками тексту",
+        "Винести всі дати над списком у вихідному порядку без номерів",
+        "Вирівнювати кожну суму відносно довжини її назви"
+      ],
+      "a": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "t": 3,
+      "l": 2,
+      "q": "Дизайнер налаштовує у Figma кнопку для збереження змін і видалення чернетки. Обидві дії іноді чекають відповіді сервера. Напис залежить від екрана, а розміри мають залишатися узгодженими. Які рішення описують ці відмінності без окремої копії під кожен випадок?",
+      "o": [
+        "Задати збереження та видалення як послідовні стани одного запиту",
+        "Задати loading як стан, доступний для обох ролей",
+        "Визначати висоту кожного екземпляра вручну під його напис",
+        "Задати primary та destructive як варіанти за роллю дії",
+        "Дозволити змінювати напис у властивостях екземпляра",
+        "Закріпити очікування відповіді лише за destructive-варіантом",
+        "Зберігати кожен можливий напис як окремий основний компонент"
+      ],
+      "a": [
+        1,
+        3,
+        4
+      ]
+    },
+    {
+      "t": 2,
+      "l": 3,
+      "q": "Розробник інтегрує форму запиту на демонстрацію. Для кожної невизначеності доберіть фрагмент UX-handoff, який її усуває.",
+      "m": {
+        "items": [
+          "Команда не встигає реалізувати фірмову анімацію та не знає, що можна спростити.",
+          "Неясно, чи має підтвердження бути видимим до відповіді сервера.",
+          "На малому екрані незрозуміло, куди переносити довідкову панель."
+        ],
+        "opts": [
+          "Правило адаптивної поведінки додаткового блока",
+          "Схема переходів між надсиланням, очікуванням і результатом",
+          "Каталог текстових стилів для заголовків",
+          "Перелік критичних вимог і допустимих компромісів"
+        ]
+      },
+      "a": [
+        3,
+        1,
+        0
+      ]
+    },
+    {
+      "t": 3,
+      "l": 3,
+      "q": "Дизайнер підтримує бібліотеку компонентів для CRM. Зіставте кожний запит зі зміною найвужчого достатнього масштабу.",
+      "m": {
+        "items": [
+          "До наявної кнопки додають другорядну роль для необов'язкової дії.",
+          "У всіх компонентах, під'єднаних до правила заокруглення, затверджено новий радіус.",
+          "Для одного екземпляра кнопки потрібен напис \"Передати справу\", поведінка та стиль ті самі."
+        ],
+        "opts": [
+          "Додати варіант secondary до компонента.",
+          "Описати стан очікування відповіді сервера.",
+          "Змінити текстову властивість цього екземпляра.",
+          "Оновити спільний дизайн-токен радіуса."
+        ]
+      },
+      "a": [
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "t": 2,
+      "l": 3,
+      "q": "Помічник аналітика створює висновок за вибраними звітами. Зіставте описану мить із правдивим повідомленням для користувача.",
+      "m": {
+        "items": [
+          "Процес уже триває; готового огляду ще немає.",
+          "Файли вибрано; до запуску треба зняти очікування, що сервіс перегляне й решту архіву.",
+          "Текст уже згенеровано; остаточну перевірку має зробити аналітик."
+        ],
+        "opts": [
+          "\"Готуємо огляд вибраних звітів. Генерацію можна зупинити\".",
+          "\"Перевірений аналітиком огляд передано до відділу\".",
+          "\"Огляд охопить вибрані звіти за квітень і травень\".",
+          "\"Чернетка готова. Звірте числа зі звітами перед збереженням\"."
+        ]
+      },
+      "a": [
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "t": 1,
+      "l": 3,
+      "q": "Після інтерв'ю про роботу з актами дослідник сортує різні за доказовістю записи. Визначте, що являє собою кожен запис.",
+      "m": {
+        "items": [
+          "У трьох незалежних розмовах працівники описали повторне звірення номера телефоном.",
+          "\"Поки клієнт на зв'язку, я прошу продиктувати номер акта ще раз\".",
+          "Можливо, повторний дзвінок пов'язаний зі схожістю двох номерів у кабінеті."
+        ],
+        "opts": [
+          "Дослівне свідчення одного учасника",
+          "Результат кількісного опитування всього відділу",
+          "Припущення про причину, яке слід перевірити",
+          "Повторювана поведінка у зібраних даних"
+        ]
+      },
+      "a": [
+        3,
+        0,
+        2
+      ]
+    },
+    {
+      "t": 1,
+      "l": 3,
+      "q": "Команда веде таблицю проблем прототипу замовлення витратних матеріалів. Зіставте записи з їхньою роллю у звіті.",
+      "m": {
+        "items": [
+          "Після додавання показувати кількість одиниць у підсумку кошика.",
+          "На записі сесії троє з п'яти людей після вибору кількості знову відкрили кошик.",
+          "Учасники виконали задачу, але поверталися для додаткової перевірки."
+        ],
+        "opts": [
+          "Доказ із тесту",
+          "Статус повторної перевірки",
+          "Рекомендація щодо зміни",
+          "Оцінка впливу на виконання"
+        ]
+      },
+      "a": [
+        2,
+        0,
+        3
+      ]
+    },
+    {
+      "t": 1,
+      "l": 3,
+      "q": "Для сервісу оренди студії потрібно підготувати кілька артефактів. Зіставте запит колеги з тим, який матеріал відповідає на його питання.",
+      "m": {
+        "items": [
+          "Редактор хоче знайти батьківський розділ правил повернення завдатку.",
+          "Аналітик хоче перевірити, що станеться після відмови власника підтвердити час.",
+          "Дизайнер хоче узгодити, які дані показати на екрані попереднього розрахунку і в якому порядку."
+        ],
+        "opts": [
+          "Коротка історія про мету клієнта та обставини візиту",
+          "Схема дій, рішень і альтернативних переходів",
+          "Каркас окремого екрана",
+          "Схема ієрархії сторінок сервісу"
+        ]
+      },
+      "a": [
+        3,
+        1,
+        2
+      ]
+    },
+    {
+      "t": 2,
+      "l": 3,
+      "q": "У кабінеті публікації оцінок викладач відкриває результати групі. Зіставте момент взаємодії з текстом, який відповідає фактичному стану.",
+      "m": {
+        "items": [
+          "Сервер уже надав доступ групі.",
+          "Сервер відхилив публікацію через відсутню групу.",
+          "До натискання потрібно пояснити, хто отримає доступ."
+        ],
+        "opts": [
+          "\"Оберіть групу, щоб опублікувати результати\".",
+          "\"Доступ до результатів закрито для студентів\".",
+          "\"Результати опубліковано для вибраної групи\".",
+          "\"Після публікації результати побачать студенти цієї групи\"."
+        ]
+      },
+      "a": [
+        2,
+        0,
+        3
+      ]
+    },
+    {
+      "t": 1,
+      "l": 3,
+      "q": "Команда створює кабінет виїзного інженера. Установіть відповідність між запитанням до прототипу й тим, що саме перевіряють.",
+      "m": {
+        "items": [
+          "Чи може інженер до натискання пояснити, кому надійде акт?",
+          "Чи допомагає довідка визначити, яку запасну деталь взяти на виклик?",
+          "Чи можна завершити акт після короткого обриву зв'язку?"
+        ],
+        "opts": [
+          "Корисність рішення для робочої задачі",
+          "Стійкість сценарію за несприятливих умов",
+          "Задоволеність візуальним стилем",
+          "Зрозумілість наслідку дії"
+        ]
+      },
+      "a": [
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "t": 3,
+      "l": 3,
+      "q": "У настільному редакторі розглядають одну й ту саму кнопку \"Перевірити\". Для кожного моменту визначте стан, який відтворює описаний сигнал.",
+      "m": {
+        "items": [
+          "Після переходу клавішею Tab саме ця кнопка готова до активації.",
+          "Курсор миші перебуває над кнопкою, натискання ще не почалося.",
+          "Запит уже пішов, перевірка триває кілька секунд."
+        ],
+        "opts": [
+          "Focus",
+          "Pressed",
+          "Loading",
+          "Hover"
+        ]
+      },
+      "a": [
+        0,
+        3,
+        2
+      ]
+    },
+    {
+      "t": 2,
+      "l": 3,
+      "q": "Бюро перекладів групує дії в клієнтському кабінеті. Доберіть розділ, якого за змістом потребує кожен клієнт.",
+      "m": {
+        "items": [
+          "Потрібна копія вже оплаченого рахунку для бухгалтерії.",
+          "Треба дізнатися, коли переклад поточного договору буде готовий.",
+          "Наступне повідомлення про готовність має отримати інший співробітник."
+        ],
+        "opts": [
+          "Отримувачі сповіщень",
+          "Перебіг моїх замовлень",
+          "Рахунки та оплати",
+          "Зразки доступних форматів файлів"
+        ]
+      },
+      "a": [
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "t": 1,
+      "l": 3,
+      "q": "У сервісі оренди зафіксували три бар'єри. Зіставте кожен із критерієм, за яким можна перевірити, чи відповідний бар'єр усунено.",
+      "m": {
+        "items": [
+          "Людина сприймає резерв як оплату й одразу йде по товар.",
+          "Після оформлення клієнт не знає, куди приїхати за річчю.",
+          "Клієнт помилково зняв резерв і не може повернути його."
+        ],
+        "opts": [
+          "Клієнт може порівняти ціни різних строків оренди.",
+          "До підтвердження людина правильно пояснює, чи спишуться кошти.",
+          "Клієнт знаходить точне місце видачі у підтвердженні.",
+          "Клієнт здатен скасувати помилкову дію та відновити бронь."
+        ]
+      },
+      "a": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "t": 3,
+      "l": 3,
+      "q": "Команда переносить кабінет логіста на вузький екран. Зіставте властивість блока з доречним правилом його перебудови.",
+      "m": {
+        "items": [
+          "Смуга з вісьмома назвами розділів обрізається; головна дія вже є на сторінці.",
+          "У таблиці рейсів треба бачити час, напрямок та статус одного рейсу разом.",
+          "Додаткова панель історії корисна тільки після перевірки маршруту."
+        ],
+        "opts": [
+          "Перемістити допоміжний блок нижче за основні дані.",
+          "Згорнути переходи між розділами в доступне меню.",
+          "Розтягнути фото на всю ширину доступної області.",
+          "Перетворювати кожний рядок на вертикальний запис із підписаними полями."
+        ]
+      },
+      "a": [
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "t": 2,
+      "l": 3,
+      "q": "У застосунку замовлення обідів для офісу зіставте подію з переходом, який зберігає намір користувача. Вважаємо, що замовлення ще не оплачено.",
+      "m": {
+        "items": [
+          "Під час підтвердження завершився сеанс; обід усе ще доступний.",
+          "Їдальня перестала приймати замовлення на вибрану годину; інші години відкриті.",
+          "Користувач відкрив заміну гарніру та передумав вносити зміни."
+        ],
+        "opts": [
+          "Після входу повернути до перевірки зібраного замовлення.",
+          "Дати обрати інший час для поточного замовлення.",
+          "Повернути попередній склад обіду.",
+          "Показати чек уже здійсненого платежу."
+        ]
+      },
+      "a": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "t": 3,
+      "l": 3,
+      "q": "Розробник отримав зразок картки завдання. Визначте, який розділ документації відповідає на кожне його питання.",
+      "m": {
+        "items": [
+          "\"Які з написів та іконок автор екрана може змінювати?\"",
+          "\"Що побачить людина, поки оновлюються дані картки?\"",
+          "\"Чи використовувати цю картку для зміни загальних налаштувань проєкту?\""
+        ],
+        "opts": [
+          "Поведінка в проміжному стані",
+          "Призначення та межі застосування",
+          "Іменовані значення зовнішніх відступів",
+          "Доступні властивості екземпляра"
+        ]
+      },
+      "a": [
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "t": 1,
+      "l": 3,
+      "q": "Команда готує JTBD для чергової інженерки. Зіставте фрагмент її розповіді з роллю цього фрагмента у формулюванні.",
+      "m": {
+        "items": [
+          "\"Тоді зможу вчасно відреагувати на незавершені звернення\".",
+          "\"Хочу з'ясувати, які інциденти лишилися відкритими\".",
+          "\"Починаю чергування після іншої команди\"."
+        ],
+        "opts": [
+          "Цінність успішного виконання роботи",
+          "Обставина, за якої виникає потреба",
+          "Робота, яку людина прагне виконати",
+          "Запропонований спосіб реалізації екрана"
+        ]
+      },
+      "a": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "t": 2,
+      "l": 3,
+      "q": "Команда редагує форму подання звіту. Зіставте спостереження з правкою, що виправляє вказану причину.",
+      "m": {
+        "items": [
+          "Довідка стоїть ближче до наступного поля, ніж до поля, яке пояснює.",
+          "Однакові за рівнем заголовки оформлено по-різному, тому один сприймають як підпис.",
+          "Ілюстрація першою привертає увагу, а кнопку подання учасники помічають останньою."
+        ],
+        "opts": [
+          "Послабити акцент ілюстрації на користь головної дії.",
+          "Змінити відступи між підказкою та полями.",
+          "Уточнити текст повідомлення після відмови сервера.",
+          "Застосувати єдиний стиль до заголовків секцій."
+        ]
+      },
+      "a": [
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "t": 3,
+      "l": 3,
+      "q": "На перегляді high-fidelity макета мобільного банку студент обґрунтовує три зміни. Зіставте зміну зі свідченням того, що вона виконала своє призначення.",
+      "m": {
+        "items": [
+          "Дві довгі колонки пояснень замінили короткими рядками з більшим міжрядковим інтервалом.",
+          "Назву дії \"Продовжити\" змінили на \"Переглянути платіж\".",
+          "У витягу назви отримувачів та суми вирівняли за двома осями."
+        ],
+        "opts": [
+          "До натискання клієнти правильно кажуть, чи будуть уже переказані кошти.",
+          "Клієнти швидше отримують підтвердження від сервера після списання.",
+          "Клієнти дочитують пояснення без втрати місця переходу на наступний рядок.",
+          "Клієнти швидше знаходять найбільший із наведених переказів."
+        ]
+      },
+      "a": [
+        2,
+        0,
+        3
+      ]
+    },
+    {
+      "t": 1,
+      "l": 3,
+      "q": "Команда досліджує купівлю квитка на приміський потяг. Для кожної потреби в даних доберіть спосіб, який дає саме такі відомості.",
+      "m": {
+        "items": [
+          "Виміряти, яка частка пасажирів купувала квиток із телефона протягом останнього тижня.",
+          "Побачити, у якій послідовності пасажир на платформі використовує квиток і табло.",
+          "З'ясувати, чому пасажир у непевній ситуації віддає перевагу касі."
+        ],
+        "opts": [
+          "Опитати вибірку пасажирів про конкретний період.",
+          "Обговорити з ним обставини останнього такого вибору.",
+          "Спостерігати за діями пасажира під час посадки.",
+          "Обговорити останній вибір разом із дизайнером за скриншотами конкурентів."
+        ]
+      },
+      "a": [
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "t": 1,
+      "l": 3,
+      "q": "Команда перевіряє редактор замовлень. Зіставте твердження дизайнера з дією учасника, яка найточніше його перевірить у зазначеному контексті.",
+      "m": {
+        "items": [
+          "\"Після переходу з мобільної версії на широку клієнтові буде знайомий порядок дій\".",
+          "\"Навіть на яскравому денному світлі людина прочитає, чому нараховано доплату\".",
+          "\"На телефоні картки позицій можна змінювати однією рукою без випадкової зміни сусідньої позиції\"."
+        ],
+        "opts": [
+          "Завантажити PDF-квитанцію та порівняти суми в архіві за два місяці.",
+          "Після оформлення на телефоні повторити його на ноутбуці й пояснити послідовність.",
+          "Стоячи, збільшити кількість лише другого товару великим пальцем.",
+          "Біля освітленого вікна знайти й прочитати примітку під сумою."
+        ]
+      },
+      "a": [
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "t": 1,
+      "l": 3,
+      "q": "У сервісі приймання посилок потрібно відтворити три різні скарги. Доберіть спосіб перевірки, що ізолює вказану умову.",
+      "m": {
+        "items": [
+          "Після збільшення напису зникає кінець номера комірки.",
+          "Без миші працівник не розуміє, куди перейде після введення коду.",
+          "На монохромному екрані неможливо відрізнити вільну комірку від зайнятої."
+        ],
+        "opts": [
+          "Пройти форму клавіатурою та простежити послідовність фокусу.",
+          "Зменшити швидкість мережі під час перевірки номера.",
+          "Вимкнути колірні підказки та спробувати визначити статус.",
+          "Підвищити масштаб і прочитати повний номер у картці."
+        ]
+      },
+      "a": [
+        3,
+        0,
+        2
+      ]
+    }
+  ],
+  "notes": []
 }
